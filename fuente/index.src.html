@@ -2,10 +2,30 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
+<!-- Etiqueta de Google (Analytics), cuenta hola.enosfera@gmail.com -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N69BQD7W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>Enosfera · El mundo del vino en tus manos</title>
-<meta name="description" content="Prueba interna: la landing de Enosfera con el sistema de diseño nuevo.">
+<meta name="description" content="Enosfera es la plataforma donde productores, sommeliers y creadores tienen su espacio propio para ofrecer catas, cursos y productos en preventa.">
+<meta name="google-site-verification" content="CO-fa1ZVTdmmjSr4l2GSYoxXxIWDHpA6FwCOYuh6oeE">
+<link rel="canonical" href="https://enosfera.com.ar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Enosfera">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://enosfera.com.ar/">
+<meta property="og:title" content="Enosfera · El mundo del vino en tus manos">
+<meta property="og:description" content="Enosfera es la plataforma donde productores, sommeliers y creadores tienen su espacio propio para ofrecer catas, cursos y productos en preventa.">
+<meta property="og:image" content="https://enosfera.com.ar/assets/img/og-enosfera-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Enosfera y el texto El mundo del vino en tus manos, junto a una mano que sostiene un racimo de uvas en un viñedo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/img/icono-180.png">
 <meta name="theme-color" content="#F5F1EA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6.08 30 55.06 44A26 26 0 0 1 6.08 30Z' fill='%23D0633F'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23143568' stroke-width='6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -284,8 +304,13 @@ svg.i.s{width:16px;height:16px}
 .chk2 input:checked+.bx svg{opacity:1}
 .chk2 input:focus-visible+.bx{outline:2px solid var(--tinta);outline-offset:3px}
 .conf{margin:0;font-size:13px;color:var(--cuero)}
-.prueba{display:none;margin:0;padding:12px 14px;border-radius:var(--r-md);background:var(--aviso-suave);color:var(--aviso);font-size:14px}
-.prueba.on{display:block}
+.aviso-f{display:none;margin:0;padding:12px 14px;border-radius:var(--r-md);font-size:14px}
+.aviso-f.ok{display:block;background:var(--salvia-suave);color:var(--salvia)}
+.aviso-f.error{display:block;background:var(--error-suave);color:var(--error)}
+[data-campo] .err{margin:6px 0 0;font-size:13px;color:var(--error)}
+.f [aria-invalid="true"]{border-color:var(--error)}
+.chk2 a{color:var(--tinta);text-decoration:underline;text-underline-offset:3px}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* footer */
 .foot{background:var(--tinta-noche);color:var(--on-noche-media);padding:64px 0 40px}
 .foot .logo{color:var(--on-noche)}
@@ -587,17 +612,19 @@ svg.i.s{width:16px;height:16px}
           <button class="opt" type="button" data-modo="proyecto" aria-pressed="true" style="min-height:60px">{{ICON:wine}}<span><b>Presento un proyecto</b></span><span class="chk">{{ICON:check}}</span></button>
           <button class="opt" type="button" data-modo="miembro" aria-pressed="false" style="min-height:60px">{{ICON:heart}}<span><b>Quiero ser miembro</b></span><span class="chk">{{ICON:check}}</span></button>
         </div></div>
-      <div class="f"><label for="f-nombre">Nombre y apellido</label><input id="f-nombre" type="text" placeholder="Como te conocen en el vino" autocomplete="name"></div>
+      <div class="f" data-solo="proyecto" data-campo="perfil"><label for="f-perfil">Perfil o actividad</label><select id="f-perfil"><option value="">Elegí tu perfil</option><option>Productor/a o bodega</option><option>Sommelier</option><option>Creador/a de contenido</option><option>Otro profesional del vino</option><option>Comercio</option></select></div>
+      <div class="f" data-campo="nombre"><label for="f-nombre">Nombre y apellido</label><input id="f-nombre" type="text" placeholder="Como te conocen en el vino" autocomplete="name"></div>
       <div class="dos">
-        <div class="f"><label for="f-email">Email</label><input id="f-email" type="email" placeholder="nombre@ejemplo.com" autocomplete="email"></div>
-        <div class="f"><label for="f-wa">WhatsApp</label><input id="f-wa" type="tel" placeholder="261 555 0123" autocomplete="tel"></div>
+        <div class="f" data-campo="email"><label for="f-email">Email</label><input id="f-email" type="email" placeholder="nombre@ejemplo.com" autocomplete="email"></div>
+        <div class="f" data-campo="whatsapp"><label for="f-wa">WhatsApp</label><input id="f-wa" type="tel" placeholder="261 555 0123" autocomplete="tel"></div>
       </div>
-      <div class="f"><label for="f-prov">Provincia</label><select id="f-prov"><option value="">Elegí tu provincia</option>{{PROVINCIAS}}</select></div>
-      <div class="f" data-solo="proyecto"><label for="f-red">Sitio web o red social</label><input id="f-red" type="text" placeholder="instagram.com/tu.proyecto o tuproyecto.com"></div>
+      <div class="f" data-campo="provincia"><label for="f-prov">Provincia</label><select id="f-prov"><option value="">Elegí tu provincia</option>{{PROVINCIAS}}</select></div>
+      <div class="f" data-solo="proyecto" data-campo="red"><label for="f-red">Sitio web o red social</label><input id="f-red" type="text" placeholder="instagram.com/tu.proyecto o tuproyecto.com"></div>
       <div class="f"><label for="f-hoy">Contanos tu proyecto</label><textarea id="f-hoy" placeholder="En dos o tres líneas, qué hacés hoy"></textarea><p class="h">Opcional. Con esto te respondemos mejor.</p></div>
-      <label class="chk2"><input type="checkbox" id="f-acepta"><span class="bx">{{ICON:check}}</span><span>Declaro que soy mayor de 18 años y acepto los términos y condiciones y la política de privacidad.</span></label>
-      <div><button class="btn btn--p" type="submit">Enviar postulación</button></div>
-      <p class="prueba" id="prueba" role="status">Esta es una vista de prueba: el formulario todavía no envía datos.</p>
+      <div class="trampa" aria-hidden="true"><input id="f-sitio" tabindex="-1" autocomplete="off"></div>
+      <div data-campo="acepta"><label class="chk2"><input type="checkbox" id="f-acepta"><span class="bx">{{ICON:check}}</span><span>Declaro que soy mayor de 18 años y acepto los <a href="terminos.html" target="_blank" rel="noopener">términos y condiciones</a> y la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label></div>
+      <div><button class="btn btn--p" type="submit" id="f-enviar">Enviar postulación</button></div>
+      <p class="aviso-f" id="f-estado" role="status" aria-live="polite"></p>
       <p class="conf">Te respondemos por email. No compartimos tus datos.</p>
     </form>
   </div>
@@ -610,7 +637,7 @@ svg.i.s{width:16px;height:16px}
       <div><a class="logo" href="#inicio" aria-label="Enosfera, ir al inicio">{{LOGO_CLARO}}<span>enosfera</span></a><p>El mundo del vino en tus manos.</p></div>
       <nav aria-label="Legales"><a href="https://enosfera.com.ar/terminos.html">Términos y condiciones</a><a href="https://enosfera.com.ar/privacidad.html">Política de privacidad</a><a href="mailto:hola@enosfera.com.ar">hola@enosfera.com.ar</a></nav>
     </div>
-    <div class="foot__b"><span>Beber con moderación. Prohibida su venta a menores de 18 años.</span><span>© 2026 Enosfera · Prueba interna del sistema de diseño</span></div>
+    <div class="foot__b"><span>Beber con moderación. Prohibida su venta a menores de 18 años.</span><span>© 2026 Enosfera</span></div>
   </div>
 </footer>
 
@@ -659,7 +686,62 @@ svg.i.s{width:16px;height:16px}
   }
   $$('[data-modo]').forEach(function(b){b.addEventListener('click',function(){modoForm(b.dataset.modo)})});
   $$('[data-tipo]').forEach(function(a){a.addEventListener('click',function(){modoForm(a.dataset.tipo)})});
-  $('#form').addEventListener('submit',function(e){e.preventDefault();$('#prueba').classList.add('on')});
+  // Envío a la planilla de postulaciones (Apps Script). ?demo=ok o ?demo=error prueba sin enviar.
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbwtGD0_GRoVjnbKD_ILLf5FAh-ZjdaU8gyHfKAn529YcoTfqTgSYgGVVSuLkFe7ZdhtQg/exec';
+  var DEMO=new URLSearchParams(location.search).get('demo');
+  var RECORRIDO={productor:'Productor',sommelier:'Sommelier',creador:'Creador de contenido',miembro:'Disfruto el vino'};
+  var PERFIL_FORM={productor:'Productor/a o bodega',sommelier:'Sommelier',creador:'Creador/a de contenido'};
+  var ORIGEN=(function(){var q=new URLSearchParams(location.search),p=[];['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(q.get(k))p.push(q.get(k))});if(p.length)return p.join(' / ');try{var r=document.referrer?new URL(document.referrer).hostname:'';if(r&&r!==location.hostname)return 'referido: '+r}catch(e){}return 'directo'})();
+  function modoActual(){var b=$('[data-modo][aria-pressed="true"]');return b?b.dataset.modo:'proyecto'}
+  function perfilElegido(){return new URLSearchParams(location.search).get('perfil')||''}
+  function error(k,msg){
+    var w=$('[data-campo="'+k+'"]');if(!w)return;
+    var e=$('.err',w);if(!e){e=document.createElement('p');e.className='err';e.id='err-'+k;w.appendChild(e)}
+    e.textContent=msg||'';e.hidden=!msg;
+    var i=$('input,select,textarea',w);
+    if(i){i.setAttribute('aria-invalid',msg?'true':'false');if(msg)i.setAttribute('aria-describedby',e.id);else i.removeAttribute('aria-describedby')}
+  }
+  function estado(clase,txt){var e=$('#f-estado');e.className='aviso-f'+(clase?' '+clase:'');e.textContent=txt||''}
+  var form=$('#form'), enviando=false;
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault(); if(enviando)return;
+    var m=modoActual(), esMiembro=m==='miembro', hoy=$('#f-hoy').value.trim();
+    var v={modo:esMiembro?'Miembro':'Proyecto',perfil:esMiembro?'Miembro':$('#f-perfil').value,
+      nombre:$('#f-nombre').value.trim(),email:$('#f-email').value.trim(),whatsapp:$('#f-wa').value.trim(),
+      provincia:$('#f-prov').value,red:esMiembro?'':$('#f-red').value.trim(),comunidad:'',
+      intereses:esMiembro&&hoy?[hoy]:[],proyecto:'',comercializa:esMiembro?'':hoy,
+      recorrido:RECORRIDO[perfilElegido()]||'Versión general',origen:ORIGEN,acepta:$('#f-acepta').checked,
+      landing:'enosfera.com.ar',sitio:$('#f-sitio').value};
+    v.tipo=v.perfil;
+    var err={}, dig=v.whatsapp.replace(/\D/g,'').length;
+    if(!esMiembro&&!v.perfil)err.perfil='Elegí el perfil que mejor te describe.';
+    if(!v.nombre)err.nombre='Ingresá tu nombre y apellido.';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email))err.email='Revisá el email: parece incompleto.';
+    if((!esMiembro||dig>0)&&dig<8)err.whatsapp='Revisá el número: parece incompleto.';
+    if(!v.provincia)err.provincia='Elegí tu provincia.';
+    if(!esMiembro&&!v.red)err.red='Ingresá un sitio web o una red social.';
+    if(!v.acepta)err.acepta='Para continuar, tenés que ser mayor de 18 años y aceptar la política de privacidad.';
+    ['perfil','nombre','email','whatsapp','provincia','red','acepta'].forEach(function(k){error(k,err[k])});
+    if(Object.keys(err).length){
+      estado('error','Faltan algunos datos. Revisá los campos marcados y volvé a enviar.');
+      var pri=$('[aria-invalid="true"]',form);if(pri)pri.focus();return;
+    }
+    enviando=true; var btn=$('#f-enviar'); btn.disabled=true; btn.textContent='Enviando…'; estado('','');
+    var envio=DEMO?new Promise(function(ok,no){setTimeout(DEMO==='error'?no:ok,900)}):
+      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(v)})
+        .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+        .then(function(r){if(!r||r.ok!==true)throw new Error('rechazado')});
+    envio.then(function(){
+      estado('ok','¡Recibimos tu postulación! Vamos a leerla con atención y te responderemos por email o por WhatsApp.');
+      form.reset(); modoForm(m);
+      if(!DEMO&&typeof window.gtag==='function')window.gtag('event','generate_lead',{tipo:v.modo,perfil:v.perfil,recorrido:v.recorrido});
+    },function(){
+      estado('error','No pudimos enviar tus datos. Lo que completaste sigue acá. Probá de nuevo en un momento.');
+    }).then(function(){enviando=false;btn.disabled=false;btn.textContent='Enviar postulación'});
+  });
+  // El perfil elegido arriba se preselecciona en el formulario.
+  (function(){var k=perfilElegido();if(PERFIL_FORM[k])$('#f-perfil').value=PERFIL_FORM[k]})();
+  $$('[data-elegir]').forEach(function(b){b.addEventListener('click',function(){if(PERFIL_FORM[b.dataset.elegir])$('#f-perfil').value=PERFIL_FORM[b.dataset.elegir]})});
 
   // Aparición al scroll (una sola vez)
   if(!('IntersectionObserver' in window)) return;
