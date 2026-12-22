@@ -117,9 +117,10 @@ def cabeza(nombre, p):
               '<meta property="og:url" content="%s%s">' % (SITIO, p['url']),
               '<meta property="og:title" content="%s">' % p['titulo'],
               '<meta property="og:description" content="%s">' % p['desc'],
-              '<meta property="og:image" content="%sassets/img/og-enosfera-2.jpg">' % SITIO,
+              # Se generan con fuente/compartir/generar.py y viven en assets/img del sitio publicado.
+              '<meta property="og:image" content="%sassets/img/compartir-%s.jpg">' % (SITIO, 'anfitriones' if nombre == 'anfitriones' else 'inicio'),
               '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
-              '<meta property="og:image:alt" content="Logo de Enosfera y el texto El mundo del vino en tus manos">',
+              '<meta property="og:image:alt" content="%s">' % p['titulo'],
               '<meta name="twitter:card" content="summary_large_image">',
               '<link rel="apple-touch-icon" href="assets/img/icono-180.png">']
     c += ['''<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6.08 30 55.06 44A26 26 0 0 1 6.08 30Z' fill='%23D0633F'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23143568' stroke-width='6'/%3E%3C/svg%3E">''',
