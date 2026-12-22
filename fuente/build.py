@@ -3,6 +3,7 @@
 Uso: python3 fuente/build.py                propuesta: noindex, sin Analytics, el formulario no envía
      python3 fuente/build.py --produccion   para enosfera.com.ar: Analytics, buscadores y envío a la planilla
 """
+import hashlib
 import os
 import re
 import sys
@@ -163,6 +164,9 @@ def main():
         for a, b in cambios:
             out = out.replace(a, b)
         out = re.sub(r'\{\{ICON:([\w-]+)(?::(s))?\}\}', icono, out)
+        # La versión en la dirección evita que quien ya visitó la página vea estilos o código viejos.
+        for f in ('estilos.css', 'comun.js'):
+            out = out.replace('"%s"' % f, '"%s?v=%s"' % (f, hashlib.md5(leer(f).encode()).hexdigest()[:8]))
         assert '{{' not in out, 'quedaron marcadores sin reemplazar en ' + nombre
         open(os.path.join(RAIZ, nombre + '.html'), 'w', encoding='utf8').write(out)
         print(nombre + '.html', len(out) // 1024, 'KB')
