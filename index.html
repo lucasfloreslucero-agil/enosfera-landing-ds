@@ -2,11 +2,11 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<script>if(/^(productor|sommelier|creador)$/.test(new URLSearchParams(location.search).get('perfil')))location.replace('creadores.html'+location.search+location.hash)</script>
+<script>if(/^(productor|sommelier|creador)$/.test(new URLSearchParams(location.search).get('perfil')))location.replace('anfitriones.html'+location.search+location.hash)</script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enosfera · Catas, visitas y vinos, directo de quienes los hacen</title>
-<meta name="description" content="Seguí a bodegas, sommeliers y creadores, reservá catas y visitas, y comprá vinos en preventa. Todo en Enosfera.">
+<meta name="description" content="Seguí a bodegas, sommeliers y creadores de contenido, reservá catas y visitas, y comprá vinos en preventa. Todo en Enosfera.">
 <meta name="theme-color" content="#F5F1EA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6.08 30 55.06 44A26 26 0 0 1 6.08 30Z' fill='%23D0633F'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23143568' stroke-width='6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,7 @@
 <header class="nav" id="nav">
   <div class="nav__in">
     <a class="logo" href="#inicio" aria-label="Enosfera, ir al inicio"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M6.08 30 55.06 44A26 26 0 0 1 6.08 30Z" fill="#D0633F"/><circle cx="32" cy="32" r="26" fill="none" stroke="#143568" stroke-width="6"/></svg><span>enosfera</span></a>
-    <nav class="nav__links" id="nav-links" aria-label="Secciones"><a href="#que-hacer">Qué podés hacer</a><a href="#como-funciona">Cómo funciona</a><a href="#preguntas">Preguntas</a><a href="creadores.html">Para creadores</a><a class="solo-menu" href="ingresar.html">Ingresar</a></nav>
+    <nav class="nav__links" id="nav-links" aria-label="Secciones"><a href="#que-hacer">Qué podés hacer</a><a href="#como-funciona">Cómo funciona</a><a href="#preguntas">Preguntas</a><a href="anfitriones.html">Para anfitriones</a><a class="solo-menu" href="ingresar.html">Ingresar</a></nav>
     <a class="nav__ing" href="ingresar.html">Ingresar</a>
     <a class="btn btn--p btn--sm" href="#sumate">Sumate gratis</a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú"><span class="i-m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></span><span class="i-x"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></span></button>
@@ -32,13 +32,13 @@
     <div>
       <div class="eyebrow">El mundo del vino en tus manos</div>
       <h1 class="display">Catas, visitas y vinos, directo de <em>quienes los hacen.</em></h1>
-      <p class="lead">Seguí a bodegas, sommeliers y creadores, reservá tu lugar en sus experiencias y comprá sus vinos antes que nadie. Todo en Enosfera.</p>
+      <p class="lead">Seguí a nuestros anfitriones: bodegas, sommeliers y creadores de contenido. Reservá tu lugar en sus experiencias y comprá sus vinos antes que nadie.</p>
       <div class="hero__acts">
         <a class="btn btn--p" href="#sumate">Sumate gratis <svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
         <a class="btn btn--s" href="#como-funciona">Mirá cómo funciona</a>
       </div>
       <ul class="garantias"><li><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Sumarte no tiene costo</li><li><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>No hace falta saber de vino</li><li><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Pagás con Mercado Pago</li></ul>
-      <div class="puerta"><span>¿Tenés una bodega, das catas o creás contenido?</span><a href="creadores.html">Conocé Enosfera para creadores <svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div>
+      <div class="puerta"><span>¿Tenés una bodega, das catas o creás contenido?</span><a href="anfitriones.html">Conocé Enosfera para anfitriones <svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div>
     </div>
     <div class="hero__photo">
       <div class="ph"><img src="img/hero-racimo.jpg" alt="Una mano sostiene un racimo de uvas en un viñedo" width="840" height="1280" fetchpriority="high"></div>
@@ -114,7 +114,7 @@
       <div class="eyebrow">Cómo funciona</div>
       <h2 class="h2" style="margin-top:12px">Lo elegís, lo pagás y lo disfrutás.</h2>
       <ol class="pasos pasos--claro">
-        <li><span>1</span><div><b>Descubrí a quién seguir.</b><p>Cada bodega, sommelier y creador tiene su espacio, con lo que publica, lo que ofrece y las valoraciones de quienes ya fueron.</p></div></li>
+        <li><span>1</span><div><b>Descubrí a quién seguir.</b><p>Cada anfitrión tiene su espacio, con lo que publica, lo que ofrece y las valoraciones de quienes ya fueron.</p></div></li>
         <li><span>2</span><div><b>Reservá o comprá.</b><p>Ves el precio final desde el principio y pagás con Mercado Pago.</p></div></li>
         <li><span>3</span><div><b>Presentá tu comprobante.</b><p>Con tu comprobante digital entrás a la cata o retirás tu vino.</p></div></li>
       </ol>
@@ -135,14 +135,14 @@
   </div>
 </section>
 
-<section class="sec" id="para-creadores">
+<section class="sec" id="para-anfitriones">
   <div class="wrap franja">
     <div class="franja__foto reveal"><img src="img/vid-invierno.jpg" alt="" loading="lazy"></div>
     <div class="reveal" style="--d:80ms">
-      <div class="eyebrow">Para bodegas, sommeliers y creadores</div>
+      <div class="eyebrow">Para anfitriones</div>
       <h2 class="h2" style="margin-top:12px">¿Hacés vino o enseñás sobre vino?</h2>
       <p class="lead" style="margin-top:16px">Abrí tu espacio, publicá tus propuestas y cobrá con Mercado Pago. Te contamos cómo funciona y cuánto recibís por cada venta.</p>
-      <div style="margin-top:28px"><a class="btn btn--s" href="creadores.html">Conocé Enosfera para creadores <svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div>
+      <div style="margin-top:28px"><a class="btn btn--s" href="anfitriones.html">Conocé Enosfera para anfitriones <svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div>
     </div>
   </div>
 </section>
@@ -196,7 +196,7 @@
   <div class="wrap">
     <div class="foot__top">
       <div><a class="logo" href="index.html" aria-label="Enosfera, ir al inicio"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M6.08 30 55.06 44A26 26 0 0 1 6.08 30Z" fill="#E9A98F"/><circle cx="32" cy="32" r="26" fill="none" stroke="#F5F1EA" stroke-width="6"/></svg><span>enosfera</span></a><p>El mundo del vino en tus manos.</p></div>
-      <nav aria-label="Pie de página"><a href="creadores.html">Para creadores</a><a href="https://enosfera.com.ar/terminos.html">Términos y condiciones</a><a href="https://enosfera.com.ar/privacidad.html">Política de privacidad</a><a href="mailto:hola@enosfera.com.ar">hola@enosfera.com.ar</a></nav>
+      <nav aria-label="Pie de página"><a href="anfitriones.html">Para anfitriones</a><a href="https://enosfera.com.ar/terminos.html">Términos y condiciones</a><a href="https://enosfera.com.ar/privacidad.html">Política de privacidad</a><a href="mailto:hola@enosfera.com.ar">hola@enosfera.com.ar</a></nav>
     </div>
     <div class="foot__b"><span>Beber con moderación. Prohibida su venta a menores de 18 años.</span><span>© 2026 Enosfera</span></div>
   </div>

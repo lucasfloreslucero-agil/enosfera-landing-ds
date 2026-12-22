@@ -378,7 +378,7 @@ svg.i.s{width:16px;height:16px}
 .listo p{margin:12px 0 0;color:var(--pizarra-media)}
 .listo .acciones{margin-top:24px}
 .vista{background:var(--aviso-suave);color:var(--aviso);font-size:13px;line-height:1.4;text-align:center;padding:8px 20px}
-/* página para creadores */
+/* página para anfitriones */
 .quien{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .quien>div{border-top:1px solid var(--tinta);padding-top:20px}
 .quien svg{color:var(--tinta)}

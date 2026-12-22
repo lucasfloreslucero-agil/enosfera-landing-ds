@@ -9,13 +9,13 @@
   $$('#nav-links a').forEach(function(a){a.addEventListener('click',function(){abrir(false)})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('abierto')){abrir(false);menu.focus()}});
 
-  // Creadores: ?perfil=productor|sommelier|creador pone su columna primero y lo deja elegido en el formulario
+  // Anfitriones: ?perfil=productor|sommelier|creador pone su columna primero y lo deja elegido en el formulario
   var PERFIL={productor:'Productor/a o bodega',sommelier:'Sommelier',creador:'Creador/a de contenido'};
   var RECORRIDO={productor:'Productor',sommelier:'Sommelier',creador:'Creador de contenido'};
   var perfil=PERFIL.hasOwnProperty(Q.get('perfil'))?Q.get('perfil'):'';
   if(perfil&&$('#quien')){var col=$('[data-perfil="'+perfil+'"]');col.parentNode.prepend(col);$('#f-perfil').value=PERFIL[perfil]}
 
-  // Calculadora de creadores
+  // Calculadora de anfitriones
   var calc=$('#calc');
   if(calc){
     var cargo=Number(calc.dataset.cargo)/100, precio=$('#c-precio'), gente=$('#c-gente');
@@ -50,7 +50,7 @@
       var v={modo:esMiembro?'Miembro':'Proyecto',perfil:esMiembro?'Miembro':val('f-perfil'),nombre:val('f-nombre'),email:val('f-email'),
         whatsapp:val('f-wa'),provincia:val('f-prov'),red:val('f-red'),comunidad:'',
         intereses:$$('.chip[aria-pressed="true"]',form).map(function(b){return b.textContent}),proyecto:'',comercializa:val('f-hoy'),
-        recorrido:esMiembro?'Público general':(RECORRIDO[perfil]||'Página de creadores'),origen:ORIGEN,acepta:$('#f-acepta').checked,
+        recorrido:esMiembro?'Público general':(RECORRIDO[perfil]||'Página de anfitriones'),origen:ORIGEN,acepta:$('#f-acepta').checked,
         landing:'enosfera.com.ar',sitio:val('f-sitio')};
       v.tipo=v.perfil;
       var err={};

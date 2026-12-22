@@ -1,4 +1,4 @@
-"""Arma index.html, creadores.html e ingresar.html a partir de los .src.html de esta carpeta.
+"""Arma index.html, anfitriones.html e ingresar.html a partir de los .src.html de esta carpeta.
 
 Uso: python3 fuente/build.py                propuesta: noindex, sin Analytics, el formulario no envía
      python3 fuente/build.py --produccion   para enosfera.com.ar: Analytics, buscadores y envío a la planilla
@@ -48,20 +48,20 @@ INGRESAR = APP_URL.rstrip('/') + '/ingresar' if APP_URL else 'ingresar.html'
 PAGINAS = {
     'index': dict(
         titulo='Enosfera · Catas, visitas y vinos, directo de quienes los hacen',
-        desc='Seguí a bodegas, sommeliers y creadores, reservá catas y visitas, y comprá vinos en preventa. Todo en Enosfera.',
+        desc='Seguí a bodegas, sommeliers y creadores de contenido, reservá catas y visitas, y comprá vinos en preventa. Todo en Enosfera.',
         faq=FAQ_PUBLICO, url='', cta=('#sumate', 'Sumate gratis'),
         menu=[('#que-hacer', 'Qué podés hacer'), ('#como-funciona', 'Cómo funciona'), ('#preguntas', 'Preguntas'),
-              ('creadores.html', 'Para creadores')]),
-    'creadores': dict(
-        titulo='Enosfera para creadores · Vendé tus catas, cursos y vinos',
+              ('anfitriones.html', 'Para anfitriones')]),
+    'anfitriones': dict(
+        titulo='Enosfera para anfitriones · Vendé tus catas, cursos y vinos',
         desc='Un espacio con tu nombre para publicar, llenar tus experiencias y cobrar con Mercado Pago. Para bodegas, sommeliers y creadores de contenido.',
-        faq=FAQ_CREADORES, url='creadores.html', cta=('#postular', 'Postulate'),
+        faq=FAQ_CREADORES, url='anfitriones.html', cta=('#postular', 'Postulate'),
         menu=[('#que-ofrecer', 'Qué podés ofrecer'), ('#negocio', 'Cuánto recibís'), ('#preventas', 'Preventas'),
               ('#preguntas', 'Preguntas'), ('index.html', 'Quiero disfrutar el vino')]),
     'ingresar': dict(
         titulo='Ingresar · Enosfera', desc='Pedí tu acceso a Enosfera.', faq=[], url='ingresar.html',
         cta=('index.html', 'Ver el inicio'),
-        menu=[('index.html', 'Inicio'), ('creadores.html', 'Para creadores')]),
+        menu=[('index.html', 'Inicio'), ('anfitriones.html', 'Para anfitriones')]),
 }
 
 
@@ -85,9 +85,9 @@ def logo(liquido, aro):
 def cabeza(nombre, p):
     c = ['<!doctype html>', '<html lang="es-AR">', '<head>', '<meta charset="utf-8">']
     if nombre == 'index':
-        # Los links cortos ya difundidos (?perfil=productor, etc.) van a la página de creadores, con sus UTM.
+        # Los links cortos ya difundidos (?perfil=productor, etc.) van a la página de anfitriones, con sus UTM.
         c.append("<script>if(/^(productor|sommelier|creador)$/.test(new URLSearchParams(location.search).get('perfil')))"
-                 "location.replace('creadores.html'+location.search+location.hash)</script>")
+                 "location.replace('anfitriones.html'+location.search+location.hash)</script>")
     if PRODUCCION:
         c += ['<!-- Etiqueta de Google (Analytics), cuenta hola.enosfera@gmail.com -->',
               '<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N69BQD7W"></script>',
@@ -140,7 +140,7 @@ PIE = '''
   <div class="wrap">
     <div class="foot__top">
       <div><a class="logo" href="index.html" aria-label="Enosfera, ir al inicio">{{LOGO_CLARO}}<span>enosfera</span></a><p>El mundo del vino en tus manos.</p></div>
-      <nav aria-label="Pie de página"><a href="creadores.html">Para creadores</a><a href="{{LEGALES}}terminos.html">Términos y condiciones</a><a href="{{LEGALES}}privacidad.html">Política de privacidad</a><a href="mailto:hola@enosfera.com.ar">hola@enosfera.com.ar</a></nav>
+      <nav aria-label="Pie de página"><a href="anfitriones.html">Para anfitriones</a><a href="{{LEGALES}}terminos.html">Términos y condiciones</a><a href="{{LEGALES}}privacidad.html">Política de privacidad</a><a href="mailto:hola@enosfera.com.ar">hola@enosfera.com.ar</a></nav>
     </div>
     <div class="foot__b"><span>Beber con moderación. Prohibida su venta a menores de 18 años.</span><span>© 2026 Enosfera</span></div>
   </div>
@@ -166,6 +166,11 @@ def main():
         assert '{{' not in out, 'quedaron marcadores sin reemplazar en ' + nombre
         open(os.path.join(RAIZ, nombre + '.html'), 'w', encoding='utf8').write(out)
         print(nombre + '.html', len(out) // 1024, 'KB')
+    # La página se llamó creadores.html: quien tenga ese link llega igual.
+    open(os.path.join(RAIZ, 'creadores.html'), 'w', encoding='utf8').write(
+        '<!doctype html><html lang="es-AR"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Enosfera para anfitriones</title>'
+        "<script>location.replace('anfitriones.html'+location.search+location.hash)</script>"
+        '<meta http-equiv="refresh" content="0;url=anfitriones.html"><a href="anfitriones.html">Enosfera para anfitriones</a></html>')
     for f in ('estilos.css', 'comun.js'):
         open(os.path.join(RAIZ, f), 'w', encoding='utf8').write(leer(f))
     print('modo', 'producción' if PRODUCCION else 'propuesta')

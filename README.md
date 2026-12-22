@@ -7,18 +7,19 @@ Propuesta en revisión. Se ve en https://lucasfloreslucero-agil.github.io/enosfe
 | Página | Para quién | Qué tiene que lograr |
 | --- | --- | --- |
 | `index.html` | Público general | Que se entienda qué es Enosfera y que dejen su email |
-| `creadores.html` | Bodegas, sommeliers y creadores | Que entiendan el negocio y se postulen |
+| `anfitriones.html` | Bodegas, sommeliers y anfitriones | Que entiendan el negocio y se postulen |
 | `ingresar.html` | Quien busca entrar | Pedir acceso mientras la app no está abierta |
 
 ## Decisiones
 
+- **Quienes ofrecen algo son "anfitriones".** Los hay de tres tipos: bodegas y productores, sommeliers y docentes, y creadores de contenido.
 - **La portada le habla a quien compra.** Quien vende tiene su propia página, con acceso desde el encabezado, el primer bloque, una sección y el pie.
 - **El título dice qué hay**, no solo la idea de marca. "El mundo del vino en tus manos" queda arriba del título y en el pie.
 - **Una acción por página:** sumarse o postularse.
 - **Menos campos para miembros:** nombre, email y casilla legal. Intereses y provincia son opcionales. La postulación conserva los datos que el equipo necesita para evaluar.
 - **El negocio se explica con números:** una calculadora muestra el precio final, el cargo y las ventas.
 - **Sin cifras de comunidad ni testimonios** hasta tener reales. Los ejemplos están marcados como ilustrativos.
-- **Los links ya difundidos siguen sirviendo:** `?perfil=productor`, `sommelier` y `creador` llevan a `creadores.html` con sus UTM.
+- **Los links ya difundidos siguen sirviendo:** `?perfil=productor`, `sommelier` y `creador` llevan a `anfitriones.html` con sus UTM.
 
 ## Cómo se arma
 
