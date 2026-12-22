@@ -1,6 +1,6 @@
 # Enosfera · propuesta de landing para público general
 
-Propuesta en revisión. Se ve en https://lucasfloreslucero-agil.github.io/enosfera-landing-ds/. La landing publicada sigue siendo https://enosfera.com.ar/ (repo `enosfera-perfiles`), que hoy sale de la rama `produccion` de este repo.
+Publicada en https://enosfera.com.ar/ desde el 22/12/2026 (repo `enosfera-perfiles`, que recibe la salida de `--produccion`). La versión de prueba de esta rama se ve en https://lucasfloreslucero-agil.github.io/enosfera-landing-ds/.
 
 ## Las páginas
 

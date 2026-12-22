@@ -59,7 +59,7 @@
       var pref=$('input[name="pref"]:checked',form);
       var v={modo:esMiembro?'Miembro':'Proyecto',perfil:esMiembro?'Miembro':val('f-perfil'),nombre:val('f-nombre'),email:val('f-email'),
         whatsapp:val('f-wa'),provincia:val('f-prov'),red:val('f-red'),comunidad:'',
-        intereses:pref?['Prefiere '+PREF[pref.value]]:[],proyecto:'',comercializa:val('f-hoy'),
+        intereses:pref?['Prefiere '+PREF[pref.value]]:[],proyecto:val('f-hoy'),comercializa:'',
         recorrido:esMiembro?'Público general':(RECORRIDO[perfil]||'Página de anfitriones'),origen:ORIGEN,acepta:$('#f-acepta').checked,
         landing:'enosfera.com.ar',sitio:val('f-sitio')};
       v.tipo=v.perfil;

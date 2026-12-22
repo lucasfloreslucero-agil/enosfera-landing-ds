@@ -96,7 +96,8 @@ def cabeza(nombre, p):
     c = ['<!doctype html>', '<html lang="es-AR">', '<head>', '<meta charset="utf-8">']
     if nombre == 'index':
         # Los links cortos ya difundidos (?perfil=productor, etc.) van a la página de anfitriones, con sus UTM.
-        c.append("<script>if(/^(productor|vinoteca|sommelier|creador)$/.test(new URLSearchParams(location.search).get('perfil')))"
+        # También los que apuntaban al formulario de la portada anterior (#postular).
+        c.append("<script>if(location.hash==='#postular'||/^(productor|vinoteca|sommelier|creador)$/.test(new URLSearchParams(location.search).get('perfil')))"
                  "location.replace('anfitriones.html'+location.search+location.hash)</script>")
     if PRODUCCION:
         c += ['<!-- Etiqueta de Google (Analytics), cuenta hola.enosfera@gmail.com -->',
