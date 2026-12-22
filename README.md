@@ -36,3 +36,10 @@ python3 fuente/build.py
 Así sale la propuesta: `noindex`, sin Analytics y con el formulario simulado (`?demo=error` muestra el error). `--produccion` agrega Analytics, los datos para compartir y el envío a la planilla.
 
 En `fuente/build.py`: `APP_URL` es la dirección de la app (vacía, "Ingresar" lleva a pedir acceso) y `CARGO` es el cargo por servicio, que tiene que coincidir con el parámetro de la app.
+
+## Botones de interés
+
+"¿Y vos, cómo preferís conectar con tus anfitriones?" lleva al formulario y registra la elección:
+
+- **Clic anónimo:** eventos `prefiere_aprender` y `prefiere_apoyar` en Analytics (Informes → Eventos). Solo en producción.
+- **Quien se suma:** la elección se guarda en la columna Intereses de la planilla ("Prefiere aprender sobre vino" o "Prefiere apoyar proyectos").

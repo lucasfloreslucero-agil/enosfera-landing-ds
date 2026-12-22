@@ -479,3 +479,22 @@ svg.i.s{width:16px;height:16px}
 @media (max-width:699px){.via__c{padding:24px 20px}.vias__p .btn{width:100%}}
 
 .display--m{font-size:clamp(36px,4.9vw,58px);line-height:1.08}
+
+/* Botones de interés */
+.pref{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;margin-top:32px;padding:28px 32px;border-radius:var(--r-lg);background:var(--tinta-suave)}
+.pref__b{display:flex;flex-wrap:wrap;gap:12px;flex:none}
+.f-pref{margin:0;padding:12px 16px;border-radius:var(--r-md);background:var(--tinta-suave);color:var(--tinta);font-weight:600;font-size:15px}
+/* Regalar */
+.ents{display:grid;gap:0;padding:12px 0}
+.ent{display:flex;align-items:center;gap:20px;width:min(440px,94%);padding-right:20px;background:var(--papel);border:1px solid var(--hilo);border-radius:var(--r-lg);box-shadow:var(--sombra-flota);overflow:hidden;rotate:-3deg}
+.ent img{width:120px;height:124px;object-fit:cover;flex:none}
+.ent>div{flex:1}
+.ent .ctitle{display:block}
+.ent p{margin:4px 0 0;font-size:15px;color:var(--cuero)}
+.ent__i{display:inline-flex;width:44px;height:44px;flex:none;border-radius:50%;align-items:center;justify-content:center;background:var(--salvia-suave);color:var(--salvia)}
+.ent--r{justify-self:end;margin-top:-6px;rotate:2.5deg}
+.ent--r .ent__i{background:var(--tinta-suave);color:var(--tinta)}
+#pagos .cobro{align-items:center}
+.quien{grid-template-columns:repeat(4,1fr);gap:32px 24px}
+@media (max-width:1023px){.quien{grid-template-columns:1fr 1fr}.pref{flex-direction:column;align-items:flex-start}}
+@media (max-width:699px){.quien{grid-template-columns:1fr}.pref{padding:24px 20px}.pref__b,.pref__b .btn{width:100%}.ent img{width:92px;height:104px}.ent{gap:14px;padding-right:14px}}

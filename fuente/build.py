@@ -28,20 +28,21 @@ PROVINCIAS = ['Buenos Aires', 'Ciudad de Buenos Aires', 'Catamarca', 'Chaco', 'C
 
 FAQ_PUBLICO = [
     ('¿Qué es Enosfera?', 'Es una plataforma que te conecta con quienes hacen y comparten el vino. En un mismo lugar los seguís, leés lo que publican, reservás sus catas, visitas y cursos, y comprás sus vinos en preventa.'),
-    ('¿Qué es un anfitrión?', 'Es quien hace vino o sabe de vino y lo comparte en Enosfera: una bodega, un productor, una sommelier, un docente o alguien que crea contenido. Cada anfitrión tiene su espacio, y seguirlo es gratis.'),
-    ('¿Cuánto cuesta?', 'Sumarte, seguir a quienes te interesan y leer sus publicaciones abiertas no tiene costo. Pagás solo si reservás o comprás algo, y el precio final que ves ya incluye el cargo por servicio de Enosfera.'),
+    ('¿Qué es un anfitrión?', 'Es quien hace, enseña, recomienda o cuenta el vino y lo comparte en Enosfera: una bodega, una vinoteca, una sommelier, un docente o alguien que crea contenido. Cada anfitrión tiene su espacio, y seguirlo es gratis.'),
+    ('¿Cuánto cuesta?', 'Sumarte, seguir a quienes te interesan y leer sus publicaciones abiertas no tiene costo. Cuando reservás o comprás algo, el precio final que ves ya incluye el ' + CARGO + ' % de servicio de Enosfera.'),
     ('¿Cuándo puedo entrar?', 'Estamos abriendo de a poco. Dejanos tu email y te escribimos cuando puedas entrar.'),
     ('¿Tengo que saber de vino?', 'No. Hay propuestas para quien recién empieza y para quien ya tiene camino recorrido.'),
     ('¿Cómo funciona una preventa?', 'Es una forma de apoyar a quien hace el vino: lo comprás antes de que esté listo y accedés a un precio diferencial, más bajo que el del día en que sale a la venta. Si la preventa llega a su cantidad mínima, se confirma y retirás tu compra con tu comprobante digital. Si no llega, se devuelve el 100 %. Es una compra anticipada, no una inversión.'),
     ('¿Qué pasa si se cancela una experiencia?', 'Se devuelve el importe total a quienes compraron, incluido el cargo por servicio.'),
-    ('¿Puedo regalar mi lugar?', 'Sí, sin costo y hasta 3 veces por comprobante. La otra persona tiene que aceptarlo y, una vez aceptado, no se puede revertir. No se permite la reventa.'),
+    ('¿Cómo regalo un lugar?', 'Reservás dos lugares o más y le pasás uno a quien quieras, sin costo extra. La otra persona lo acepta y recibe su propio comprobante. Cada comprobante se puede regalar hasta 3 veces y, una vez aceptado, no se puede revertir. No se permite la reventa.'),
 ]
 FAQ_CREADORES = [
     ('¿Cuánto cuesta, de punta a punta?', 'Postularte y abrir tu espacio no tiene costo. Cuando vendés, quien compra paga un cargo por servicio del ' + CARGO + ' %, que ya está incluido en el precio final que ve. De tu lado, solo se descuenta la comisión de Mercado Pago.'),
     ('¿Cuándo tengo la plata?', 'Se acredita en tu cuenta de Mercado Pago, según el plazo de acreditación configurado en esa cuenta.'),
     ('¿Tengo que dejar mis redes?', 'No. Seguís publicando donde quieras y sumás tu espacio en Enosfera para organizar tus propuestas y cobrar.'),
     ('¿Mi comunidad sigue siendo mía?', 'Sí. Tu espacio lleva tu nombre, los contenidos que publicás son tuyos y tu comunidad puede seguirte también en tus otros canales.'),
-    ('¿Quién puede lanzar una preventa?', 'Quienes hacen el vino, como bodegas, productores, fincas y comercios, con productos propios. Cada preventa tiene un objetivo, un precio más bajo que el de lanzamiento y dura hasta 30 días.'),
+    ('¿Tengo que ser profesional del vino?', 'No hace falta un título. Si tenés una vinoteca, un proyecto o una comunidad y algo para compartir sobre vino, podés postularte. Leemos cada postulación.'),
+    ('¿Quién puede lanzar una preventa?', 'Quienes hacen el vino, como bodegas, productores y fincas, con productos propios. Cada preventa tiene un objetivo, un precio más bajo que el de lanzamiento y dura hasta 30 días.'),
     ('¿Qué pasa si cancelo una experiencia?', 'Se devuelve el importe total a las personas que compraron, incluido el cargo por servicio.'),
     ('¿Cómo funcionan las valoraciones?', 'Quienes participan de una propuesta pueden valorarla después de vivirla. Las valoraciones se muestran en tu espacio y construyen tu reputación.'),
 ]
@@ -51,13 +52,13 @@ INGRESAR = APP_URL.rstrip('/') + '/ingresar' if APP_URL else 'ingresar.html'
 PAGINAS = {
     'index': dict(
         titulo='Enosfera · La plataforma que te conecta con quienes hacen el vino',
-        desc='Enosfera te conecta con quienes hacen y comparten el vino. Seguí a bodegas y sommeliers, aprendé en sus catas y cursos y apoyá sus proyectos en preventa.',
+        desc='Enosfera te conecta con quienes hacen y comparten el vino. Seguí a bodegas, vinotecas y sommeliers, aprendé en sus catas y cursos y apoyá sus proyectos en preventa.',
         faq=FAQ_PUBLICO, url='', cta=('#sumate', 'Sumate gratis'),
         menu=[('#anfitriones', 'Anfitriones'), ('#aprender', 'Aprender'), ('#preventas', 'Preventas'), ('#preguntas', 'Preguntas'),
               ('anfitriones.html', 'Ser anfitrión')]),
     'anfitriones': dict(
         titulo='Enosfera para anfitriones · Vendé tus catas, cursos y vinos',
-        desc='Un espacio con tu nombre para publicar, llenar tus experiencias y cobrar con Mercado Pago. Para bodegas, sommeliers y creadores de contenido.',
+        desc='Un espacio con tu nombre para publicar, llenar tus experiencias y cobrar con Mercado Pago. Para bodegas, vinotecas, sommeliers y creadores de contenido.',
         faq=FAQ_CREADORES, url='anfitriones.html', cta=('#postular', 'Postulate'),
         menu=[('#que-ofrecer', 'Qué podés ofrecer'), ('#negocio', 'Cuánto recibís'), ('#preventas', 'Preventas'),
               ('#preguntas', 'Preguntas'), ('index.html', 'Quiero disfrutar el vino')]),
@@ -66,6 +67,10 @@ PAGINAS = {
         cta=('index.html', 'Ver el inicio'),
         menu=[('index.html', 'Inicio'), ('anfitriones.html', 'Para anfitriones')]),
 }
+
+
+def pesos(n):
+    return '$ ' + format(round(n), ',').replace(',', '.')
 
 
 def leer(nombre):
@@ -158,7 +163,8 @@ def main():
     for nombre, p in PAGINAS.items():
         out = cabeza(nombre, p) + leer(nombre + '.src.html') + PIE
         cambios = [('{{FORM_MIEMBRO}}', leer('form-miembro.html').rstrip()), ('{{TRAMPA_Y_ACEPTA}}', leer('trampa.html').strip()),
-                   ('{{LEGALES}}', '' if PRODUCCION else SITIO), ('{{CARGO}}', CARGO),
+                   ('{{LEGALES}}', '' if PRODUCCION else SITIO), ('{{CARGO}}', CARGO), ('{{EJ_CARGO}}', pesos(50000 * float(CARGO) / 100)),
+                   ('{{EJ_FINAL}}', pesos(50000 * (1 + float(CARGO) / 100))),
                    ('{{PROVINCIAS}}', ''.join('<option>%s</option>' % x for x in PROVINCIAS)),
                    ('{{FAQ}}', '\n'.join('      <details name="faq"%s><summary><span>%s</span>%s</summary><p>%s</p></details>'
                                          % (' open' if i == 0 else '', q, MAS, r) for i, (q, r) in enumerate(p['faq']))),

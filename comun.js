@@ -29,6 +29,15 @@
     precio.addEventListener('blur',function(){precio.value=pesos(cuenta())});
   }
 
+  // "¿Cómo preferís conectar?": cada clic se registra en Analytics sin pedir datos (un evento por opción)
+  // y, si la persona después se suma, su elección viaja en la columna Intereses de la planilla.
+  var PREF={aprender:'aprender sobre vino',apoyar:'apoyar proyectos'}, pref='';
+  $$('[data-pref]').forEach(function(a){a.addEventListener('click',function(){
+    pref=a.dataset.pref;
+    var t=$('#f-pref');if(t){t.textContent='Elegiste '+PREF[pref]+'. Sumate y te avisamos.';t.hidden=false}
+    if(!CFG.propuesta&&typeof window.gtag==='function')window.gtag('event','prefiere_'+pref);
+  })});
+
   // Formulario
   var form=$('#form');
   if(form){
@@ -49,7 +58,7 @@
       ev.preventDefault(); if(enviando)return;
       var v={modo:esMiembro?'Miembro':'Proyecto',perfil:esMiembro?'Miembro':val('f-perfil'),nombre:val('f-nombre'),email:val('f-email'),
         whatsapp:val('f-wa'),provincia:val('f-prov'),red:val('f-red'),comunidad:'',
-        intereses:$$('.chip[aria-pressed="true"]',form).map(function(b){return b.textContent}),proyecto:'',comercializa:val('f-hoy'),
+        intereses:(pref?['Prefiere '+PREF[pref]]:[]).concat($$('.chip[aria-pressed="true"]',form).map(function(b){return b.textContent})),proyecto:'',comercializa:val('f-hoy'),
         recorrido:esMiembro?'Público general':(RECORRIDO[perfil]||'Página de anfitriones'),origen:ORIGEN,acepta:$('#f-acepta').checked,
         landing:'enosfera.com.ar',sitio:val('f-sitio')};
       v.tipo=v.perfil;
