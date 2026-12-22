@@ -32,7 +32,7 @@ FAQ_PUBLICO = [
     ('¿Cuánto cuesta?', 'Sumarte, seguir a quienes te interesan y leer sus publicaciones abiertas no tiene costo. Pagás solo si reservás o comprás algo, y el precio final que ves ya incluye el cargo por servicio de Enosfera.'),
     ('¿Cuándo puedo entrar?', 'Estamos abriendo de a poco. Dejanos tu email y te escribimos cuando puedas entrar.'),
     ('¿Tengo que saber de vino?', 'No. Hay propuestas para quien recién empieza y para quien ya tiene camino recorrido.'),
-    ('¿Cómo funciona una preventa?', 'Es una forma de apoyar a quien hace el vino: lo comprás antes de que esté listo y accedés a un precio diferencial. Si la preventa llega a su cantidad mínima, se confirma y retirás tu compra con tu comprobante digital. Si no llega, se devuelve el 100 %. Es una compra anticipada, no una inversión.'),
+    ('¿Cómo funciona una preventa?', 'Es una forma de apoyar a quien hace el vino: lo comprás antes de que esté listo y accedés a un precio diferencial, más bajo que el del día en que sale a la venta. Si la preventa llega a su cantidad mínima, se confirma y retirás tu compra con tu comprobante digital. Si no llega, se devuelve el 100 %. Es una compra anticipada, no una inversión.'),
     ('¿Qué pasa si se cancela una experiencia?', 'Se devuelve el importe total a quienes compraron, incluido el cargo por servicio.'),
     ('¿Puedo regalar mi lugar?', 'Sí, sin costo y hasta 3 veces por comprobante. La otra persona tiene que aceptarlo y, una vez aceptado, no se puede revertir. No se permite la reventa.'),
 ]
@@ -41,7 +41,7 @@ FAQ_CREADORES = [
     ('¿Cuándo tengo la plata?', 'Se acredita en tu cuenta de Mercado Pago, según el plazo de acreditación configurado en esa cuenta.'),
     ('¿Tengo que dejar mis redes?', 'No. Seguís publicando donde quieras y sumás tu espacio en Enosfera para organizar tus propuestas y cobrar.'),
     ('¿Mi comunidad sigue siendo mía?', 'Sí. Tu espacio lleva tu nombre, los contenidos que publicás son tuyos y tu comunidad puede seguirte también en tus otros canales.'),
-    ('¿Quién puede lanzar una preventa?', 'Quienes hacen el vino, como bodegas, productores, fincas y comercios, con productos propios. Cada preventa tiene un objetivo, un precio diferencial para quienes compran por anticipado y dura hasta 30 días.'),
+    ('¿Quién puede lanzar una preventa?', 'Quienes hacen el vino, como bodegas, productores, fincas y comercios, con productos propios. Cada preventa tiene un objetivo, un precio más bajo que el de lanzamiento y dura hasta 30 días.'),
     ('¿Qué pasa si cancelo una experiencia?', 'Se devuelve el importe total a las personas que compraron, incluido el cargo por servicio.'),
     ('¿Cómo funcionan las valoraciones?', 'Quienes participan de una propuesta pueden valorarla después de vivirla. Las valoraciones se muestran en tu espacio y construyen tu reputación.'),
 ]
