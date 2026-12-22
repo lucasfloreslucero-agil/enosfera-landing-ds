@@ -27,8 +27,8 @@ PROVINCIAS = ['Buenos Aires', 'Ciudad de Buenos Aires', 'Catamarca', 'Chaco', 'C
               'Tierra del Fuego', 'Tucumán', 'Fuera de Argentina']
 
 FAQ_PUBLICO = [
+    ('¿Qué es Enosfera?', 'Es una plataforma que te conecta con quienes hacen y comparten el vino. En un mismo lugar los seguís, leés lo que publican, reservás sus catas, visitas y cursos, y comprás sus vinos en preventa.'),
     ('¿Qué es un anfitrión?', 'Es quien hace vino o sabe de vino y lo comparte en Enosfera: una bodega, un productor, una sommelier, un docente o alguien que crea contenido. Cada anfitrión tiene su espacio, y seguirlo es gratis.'),
-    ('¿Tengo que comprar algo para usar Enosfera?', 'No. Podés seguir a tus anfitriones y leer sus publicaciones abiertas sin pagar nada. Las catas, los cursos y las preventas son opcionales, y cada una va por separado.'),
     ('¿Cuánto cuesta?', 'Sumarte, seguir a quienes te interesan y leer sus publicaciones abiertas no tiene costo. Pagás solo si reservás o comprás algo, y el precio final que ves ya incluye el cargo por servicio de Enosfera.'),
     ('¿Cuándo puedo entrar?', 'Estamos abriendo de a poco. Dejanos tu email y te escribimos cuando puedas entrar.'),
     ('¿Tengo que saber de vino?', 'No. Hay propuestas para quien recién empieza y para quien ya tiene camino recorrido.'),
@@ -50,10 +50,10 @@ MAS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path cla
 INGRESAR = APP_URL.rstrip('/') + '/ingresar' if APP_URL else 'ingresar.html'
 PAGINAS = {
     'index': dict(
-        titulo='Enosfera · Seguí a quienes hacen y comparten el vino',
-        desc='Seguí gratis a bodegas, sommeliers y creadores de contenido. Aprendé sobre vino con ellos y, si querés, apoyá sus proyectos en preventa.',
+        titulo='Enosfera · La plataforma que te conecta con quienes hacen el vino',
+        desc='Enosfera te conecta con quienes hacen y comparten el vino. Seguí a bodegas y sommeliers, aprendé en sus catas y cursos y apoyá sus proyectos en preventa.',
         faq=FAQ_PUBLICO, url='', cta=('#sumate', 'Sumate gratis'),
-        menu=[('#anfitriones', 'Qué es un anfitrión'), ('#aprender', 'Aprender'), ('#preventas', 'Preventas'), ('#preguntas', 'Preguntas'),
+        menu=[('#anfitriones', 'Anfitriones'), ('#aprender', 'Aprender'), ('#preventas', 'Preventas'), ('#preguntas', 'Preguntas'),
               ('anfitriones.html', 'Ser anfitrión')]),
     'anfitriones': dict(
         titulo='Enosfera para anfitriones · Vendé tus catas, cursos y vinos',

@@ -477,3 +477,5 @@ svg.i.s{width:16px;height:16px}
 .flota--anf p{margin:2px 0 8px;font-size:14px;color:var(--cuero)}
 @media (max-width:860px){.vias{grid-template-columns:1fr}.vias__p{flex-direction:column;align-items:flex-start}}
 @media (max-width:699px){.via__c{padding:24px 20px}.vias__p .btn{width:100%}}
+
+.display--m{font-size:clamp(36px,4.9vw,58px);line-height:1.08}

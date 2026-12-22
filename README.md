@@ -14,9 +14,10 @@ Propuesta en revisión. Se ve en https://lucasfloreslucero-agil.github.io/enosfe
 
 - **Quienes ofrecen algo son "anfitriones".** Los hay de tres tipos: bodegas y productores, sommeliers y docentes, y creadores de contenido.
 - **La portada le habla a quien compra.** Quien vende tiene su propia página, con acceso desde el encabezado, el primer bloque, una sección y el pie.
-- **Primero seguir, después elegir.** La página arranca por seguir a un anfitrión y explica qué es. Aprender y apoyar un proyecto (preventas) van como dos opciones separadas y opcionales.
+- **La portada dice qué es Enosfera**; después, qué se puede hacer: seguir anfitriones, aprender y apoyar proyectos (preventas), en ese orden y sin mezclarlos.
+- **Se cuenta lo que se puede hacer, no lo que no es obligatorio.** Sin frases como "comprar es opcional".
 - **Preventas con precio diferencial**: siempre más bajo que el del día en que el producto sale a la venta. Se presenta como apoyo a un proyecto mediante una compra anticipada, nunca como financiación ni inversión.
-- **El título dice qué hacés**, no solo la idea de marca. "El mundo del vino en tus manos" queda arriba del título y en el pie.
+- **El título explica la plataforma**, no solo la idea de marca. "El mundo del vino en tus manos" queda arriba del título y en el pie.
 - **Una acción por página:** sumarse o postularse.
 - **Menos campos para miembros:** nombre, email y casilla legal. Intereses y provincia son opcionales. La postulación conserva los datos que el equipo necesita para evaluar.
 - **El negocio se explica con números:** una calculadora muestra el precio final, el cargo y las ventas.
