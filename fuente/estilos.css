@@ -504,7 +504,6 @@ svg.i.s{width:16px;height:16px}
 .rad .chip{display:inline-flex;align-items:center;gap:8px}
 .rad input:checked+.chip{background:var(--tinta);border-color:var(--tinta);color:var(--on-noche)}
 .rad input:focus-visible+.chip{outline:2px solid var(--tinta);outline-offset:2px}
-.f-anf{height:44px}
 @media (max-width:699px){.rad,.rad .chip{width:100%}.rad .chip{justify-content:center}}
 
 /* Página de anfitriones: encabezado y portada en tinta noche, para que se note que es otro apartado */

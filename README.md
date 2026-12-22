@@ -22,7 +22,7 @@ Propuesta en revisión. Se ve en https://lucasfloreslucero-agil.github.io/enosfe
 - **Una acción por página:** sumarse o postularse.
 - **Menos campos para miembros:** nombre y apellido, email, cómo prefiere conectar (aprender o apoyar) y casilla legal. La provincia es opcional. La postulación conserva los datos que el equipo necesita para evaluar.
 - **El negocio se explica con números:** una calculadora muestra el precio final, el cargo y las ventas.
-- **Video de 30 segundos** debajo de la portada (`video/enosfera.mp4`), con música y sin voz. "Mirá cómo funciona" lo reproduce; no se descarga hasta que alguien le da play.
+- **Video de 32 segundos** debajo de la portada (`video/enosfera.mp4`), con música y sin voz. "Mirá cómo funciona" lo reproduce; no se descarga hasta que alguien le da play.
 - **Sin cifras de comunidad ni testimonios** hasta tener reales. Los ejemplos no llevan aclaración: se sobreentiende.
 - **Los links ya difundidos siguen sirviendo:** `?perfil=productor`, `vinoteca`, `sommelier` y `creador` llevan a `anfitriones.html` con sus UTM.
 
@@ -43,5 +43,5 @@ En `fuente/build.py`: `APP_URL` es la dirección de la app (vacía, "Ingresar" l
 "¿Y vos, cómo preferís conectar con tus anfitriones?" lleva al formulario y registra la elección:
 
 - **Clic anónimo:** eventos `prefiere_aprender` y `prefiere_apoyar` en Analytics (Informes → Eventos). Solo en producción.
-- **"Quiero ser anfitrión"** en el formulario lleva a `anfitriones.html` y registra `quiere_ser_anfitrion`.
+- **"Quiero ser anfitrión"**, al lado del formulario y no adentro para que nadie lo abandone por la mitad, lleva a `anfitriones.html` y registra `quiere_ser_anfitrion`.
 - **Quien se suma:** la elección se guarda en la columna Intereses de la planilla ("Prefiere aprender sobre vino" o "Prefiere apoyar proyectos").

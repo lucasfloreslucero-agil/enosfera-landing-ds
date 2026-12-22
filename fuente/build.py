@@ -177,6 +177,9 @@ def main():
         # La versión en la dirección evita que quien ya visitó la página vea estilos o código viejos.
         for f in ('estilos.css', 'comun.js'):
             out = out.replace('"%s"' % f, '"%s?v=%s"' % (f, hashlib.md5(leer(f).encode()).hexdigest()[:8]))
+        for f in ('video/enosfera.mp4', 'img/video-portada.jpg'):  # quien ya entró también ve el video nuevo
+            with open(os.path.join(RAIZ, f), 'rb') as h:
+                out = out.replace('"%s"' % f, '"%s?v=%s"' % (f, hashlib.md5(h.read()).hexdigest()[:8]))
         if nombre == 'ingresar':  # el formulario es lo primero que se ve: sin animación de entrada
             out = out.replace('class="form reveal"', 'class="form"')
         assert '{{' not in out, 'quedaron marcadores sin reemplazar en ' + nombre
