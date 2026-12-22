@@ -1,22 +1,33 @@
-# Enosfera · landing con el sistema de diseño nuevo
+# Enosfera · propuesta de landing para público general
 
-Prueba interna, no se comparte. Es la landing publicada en enosfera.com.ar (repo `enosfera-perfiles`) llevada al sistema de diseño de `sistema/DESIGN.md`: papel piedra, Petrona y Archivo, tinta de marca y arcilla solo en la acción principal.
+Propuesta en revisión. Se ve en https://lucasfloreslucero-agil.github.io/enosfera-landing-ds/. La landing publicada sigue siendo https://enosfera.com.ar/ (repo `enosfera-perfiles`), que hoy sale de la rama `produccion` de este repo.
 
-- Mismos textos, las 13 preguntas frecuentes y el recorrido por perfil (`?perfil=productor|sommelier|creador|miembro`).
-- Usa las fotos de la landing actual (en `img/`).
-- El formulario no envía nada: al apretar "Enviar postulación" muestra un aviso de prueba.
-- Sin Analytics, con `noindex` y `robots.txt` cerrado.
+## Las páginas
+
+| Página | Para quién | Qué tiene que lograr |
+| --- | --- | --- |
+| `index.html` | Público general | Que se entienda qué es Enosfera y que dejen su email |
+| `creadores.html` | Bodegas, sommeliers y creadores | Que entiendan el negocio y se postulen |
+| `ingresar.html` | Quien busca entrar | Pedir acceso mientras la app no está abierta |
+
+## Decisiones
+
+- **La portada le habla a quien compra.** Quien vende tiene su propia página, con acceso desde el encabezado, el primer bloque, una sección y el pie.
+- **El título dice qué hay**, no solo la idea de marca. "El mundo del vino en tus manos" queda arriba del título y en el pie.
+- **Una acción por página:** sumarse o postularse.
+- **Menos campos para miembros:** nombre, email y casilla legal. Intereses y provincia son opcionales. La postulación conserva los datos que el equipo necesita para evaluar.
+- **El negocio se explica con números:** una calculadora muestra el precio final, el cargo y las ventas.
+- **Sin cifras de comunidad ni testimonios** hasta tener reales. Los ejemplos están marcados como ilustrativos.
+- **Los links ya difundidos siguen sirviendo:** `?perfil=productor`, `sommelier` y `creador` llevan a `creadores.html` con sus UTM.
 
 ## Cómo se arma
 
-`index.html` se genera, no se edita a mano. La fuente es `fuente/index.src.html`.
+Se edita en `fuente/` y se genera con:
 
 ```bash
 python3 fuente/build.py
 ```
 
-El script pone los íconos (Lucide, desde `enosfera-app/node_modules/lucide-static`), el logo, las preguntas y las provincias, y copia las fotos desde `enosfera-perfiles/assets/img`. Para verla en local:
+Así sale la propuesta: `noindex`, sin Analytics y con el formulario simulado (`?demo=error` muestra el error). `--produccion` agrega Analytics, los datos para compartir y el envío a la planilla.
 
-```bash
-python3 -m http.server 4330
-```
+En `fuente/build.py`: `APP_URL` es la dirección de la app (vacía, "Ingresar" lleva a pedir acceso) y `CARGO` es el cargo por servicio, que tiene que coincidir con el parámetro de la app.

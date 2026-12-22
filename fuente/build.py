@@ -1,66 +1,79 @@
-"""Arma index.html a partir de fuente/index.src.html.
+"""Arma index.html, creadores.html e ingresar.html a partir de los .src.html de esta carpeta.
 
-- {{ICON:nombre}} o {{ICON:nombre:s}} se reemplaza por el SVG de Lucide (lucide-static), en línea.
-- {{LOGO}} y {{LOGO_CLARO}} se reemplazan por el logo de Enosfera.
-- Copia las fotos de la landing actual a img/, achicadas para web.
-
-Uso: python3 fuente/build.py [carpeta de íconos de lucide-static] [carpeta de fotos]
+Uso: python3 fuente/build.py                propuesta: noindex, sin Analytics, el formulario no envía
+     python3 fuente/build.py --produccion   para enosfera.com.ar: Analytics, buscadores y envío a la planilla
 """
 import os
 import re
-import subprocess
 import sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(BASE)
-ICONOS = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
-    '~/Documents/Claude/enosfera-app/node_modules/lucide-static/icons')
-FOTOS = sys.argv[2] if len(sys.argv) > 2 else os.path.expanduser(
-    '~/Documents/Claude/enosfera-perfiles/assets/img')
+ICONOS = os.path.expanduser('~/Documents/Claude/enosfera-app/node_modules/lucide-static/icons')
+PRODUCCION = '--produccion' in sys.argv
 
-# foto: lado mayor máximo en px
-IMAGENES = {
-    'hero-racimo.jpg': 1280,
-    'cata-mesa.jpg': 960,
-    'copas-barricas.jpg': 960,
-    'cosecha-cajon.jpg': 960,
-    'vid-invierno.jpg': 960,
-    'portada-vina.jpg': 1080,
-    'personas/lucia.jpg': 240,
-    'personas/tomas.jpg': 240,
-        'personas/pedemonte-vina.jpg': 240,
-}
+# Dirección pública de la app. Vacía, "Ingresar" lleva a ingresar.html (pedir acceso).
+# Cuando la app abra, poné acá su dirección y "Ingresar" entra directo en todas las páginas.
+APP_URL = ''
+# Cargo por servicio, en %. Tiene que coincidir con el parámetro vigente en la app (Configuración, A-06).
+CARGO = '10'
+ENDPOINT = 'https://script.google.com/macros/s/AKfycbwtGD0_GRoVjnbKD_ILLf5FAh-ZjdaU8gyHfKAn529YcoTfqTgSYgGVVSuLkFe7ZdhtQg/exec'
+SITIO = 'https://enosfera.com.ar/'
 
 PROVINCIAS = ['Buenos Aires', 'Ciudad de Buenos Aires', 'Catamarca', 'Chaco', 'Chubut', 'Córdoba', 'Corrientes',
               'Entre Ríos', 'Formosa', 'Jujuy', 'La Pampa', 'La Rioja', 'Mendoza', 'Misiones', 'Neuquén', 'Río Negro',
               'Salta', 'San Juan', 'San Luis', 'Santa Cruz', 'Santa Fe', 'Santiago del Estero',
               'Tierra del Fuego', 'Tucumán', 'Fuera de Argentina']
 
-# Las 13 preguntas de la landing publicada, sin cambios de texto.
-FAQ = [
-    ('¿Cuánto cuesta, de punta a punta?', 'Postularte, crear tu espacio y participar de la comunidad no tiene costo. Cuando vendés, quien compra paga un cargo por servicio del 10 %, que ya está incluido en el precio final que ve. De tu lado, solo se descuenta la comisión de Mercado Pago.'),
-    ('¿Tengo que dejar mis redes?', 'No. Enosfera complementa lo que ya hacés en redes: seguís publicando donde quieras y sumás tu espacio en Enosfera para organizar tus propuestas y cobrar.'),
-    ('¿Cuánto tiempo me lleva empezar?', 'Postularte lleva unos minutos. Si avanzamos, coordinamos una charla y te acompañamos a armar tu espacio y tu primera propuesta.'),
+FAQ_PUBLICO = [
+    ('¿Cuánto cuesta?', 'Sumarte, seguir a quienes te interesan y leer sus publicaciones abiertas no tiene costo. Pagás solo si reservás o comprás algo, y el precio final que ves ya incluye el cargo por servicio de Enosfera.'),
+    ('¿Cuándo puedo entrar?', 'Estamos abriendo de a poco. Dejanos tu email y te escribimos cuando puedas entrar.'),
+    ('¿Tengo que saber de vino?', 'No. Hay propuestas para quien recién empieza y para quien ya tiene camino recorrido.'),
+    ('¿Cómo funciona una preventa?', 'Comprás un vino antes de que esté listo. Si la preventa llega a su cantidad mínima, se confirma y retirás tu compra con tu comprobante digital. Si no llega, se devuelve el 100 %. Es una compra anticipada, no una inversión.'),
+    ('¿Qué pasa si se cancela una experiencia?', 'Se devuelve el importe total a quienes compraron, incluido el cargo por servicio.'),
+    ('¿Puedo regalar mi lugar?', 'Sí, sin costo y hasta 3 veces por comprobante. La otra persona tiene que aceptarlo y, una vez aceptado, no se puede revertir. No se permite la reventa.'),
+]
+FAQ_CREADORES = [
+    ('¿Cuánto cuesta, de punta a punta?', 'Postularte y abrir tu espacio no tiene costo. Cuando vendés, quien compra paga un cargo por servicio del ' + CARGO + ' %, que ya está incluido en el precio final que ve. De tu lado, solo se descuenta la comisión de Mercado Pago.'),
+    ('¿Cuándo tengo la plata?', 'Se acredita en tu cuenta de Mercado Pago, según el plazo de acreditación configurado en esa cuenta.'),
+    ('¿Tengo que dejar mis redes?', 'No. Seguís publicando donde quieras y sumás tu espacio en Enosfera para organizar tus propuestas y cobrar.'),
     ('¿Mi comunidad sigue siendo mía?', 'Sí. Tu espacio lleva tu nombre, los contenidos que publicás son tuyos y tu comunidad puede seguirte también en tus otros canales.'),
-    ('¿Qué necesito para empezar a cobrar?', 'CUIT y una cuenta de Mercado Pago. Te los pedimos recién cuando publicás tu primera propuesta paga. Para lanzar una preventa de vino, además, la inscripción en el INV, la licencia provincial para comercializar bebidas alcohólicas y la habilitación municipal.'),
-    ('¿Cómo se acreditan los pagos?', 'En tu cuenta de Mercado Pago, según el plazo de acreditación configurado en esa cuenta.'),
-    ('¿Qué pasa si cancelo una experiencia?', 'Se devuelve el importe total a las personas que compraron, incluido el cargo por servicio.'),
     ('¿Quién puede lanzar una preventa?', 'Quienes hacen el vino, como bodegas, productores, fincas y comercios, con productos propios. Cada preventa tiene un objetivo y dura hasta 30 días.'),
-    ('¿Qué pasa si una preventa no alcanza su objetivo?', 'Se devuelve el 100 % a cada persona que compró, incluido el cargo por servicio. Cada preventa informa su objetivo, su plazo y sus condiciones antes de comprar.'),
-    ('¿Qué recibo cuando compro en preventa?', 'Un comprobante digital único que respalda tu compra y sirve para retirar el producto cuando esté disponible. Mientras tanto, quien la lanzó puede contarte cómo avanzan la cosecha, la elaboración y el embotellado.'),
-    ('¿Puedo regalar o transferir una experiencia?', 'Sí. Las experiencias, las publicaciones exclusivas y los comprobantes de preventa se pueden regalar o transferir a otra persona dentro de Enosfera, sin costo y hasta 3 veces por comprobante. Quien recibe tiene que aceptarlo y, una vez aceptado, no se puede revertir. No se permite la reventa.'),
+    ('¿Qué pasa si cancelo una experiencia?', 'Se devuelve el importe total a las personas que compraron, incluido el cargo por servicio.'),
     ('¿Cómo funcionan las valoraciones?', 'Quienes participan de una propuesta pueden valorarla después de vivirla. Las valoraciones se muestran en tu espacio y construyen tu reputación.'),
-    ('¿Puedo ver cómo le va a mi espacio?', 'Sí. Desde tu panel ves tus seguidores, las lecturas de tus publicaciones, las inscripciones y tus ventas.'),
 ]
 MAS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg>'
 
+INGRESAR = APP_URL.rstrip('/') + '/ingresar' if APP_URL else 'ingresar.html'
+PAGINAS = {
+    'index': dict(
+        titulo='Enosfera · Catas, visitas y vinos, directo de quienes los hacen',
+        desc='Seguí a bodegas, sommeliers y creadores, reservá catas y visitas, y comprá vinos en preventa. Todo en Enosfera.',
+        faq=FAQ_PUBLICO, url='', cta=('#sumate', 'Sumate gratis'),
+        menu=[('#que-hacer', 'Qué podés hacer'), ('#como-funciona', 'Cómo funciona'), ('#preguntas', 'Preguntas'),
+              ('creadores.html', 'Para creadores')]),
+    'creadores': dict(
+        titulo='Enosfera para creadores · Vendé tus catas, cursos y vinos',
+        desc='Un espacio con tu nombre para publicar, llenar tus experiencias y cobrar con Mercado Pago. Para bodegas, sommeliers y creadores de contenido.',
+        faq=FAQ_CREADORES, url='creadores.html', cta=('#postular', 'Postulate'),
+        menu=[('#que-ofrecer', 'Qué podés ofrecer'), ('#negocio', 'Cuánto recibís'), ('#preventas', 'Preventas'),
+              ('#preguntas', 'Preguntas'), ('index.html', 'Quiero disfrutar el vino')]),
+    'ingresar': dict(
+        titulo='Ingresar · Enosfera', desc='Pedí tu acceso a Enosfera.', faq=[], url='ingresar.html',
+        cta=('index.html', 'Ver el inicio'),
+        menu=[('index.html', 'Inicio'), ('creadores.html', 'Para creadores')]),
+}
+
+
+def leer(nombre):
+    return open(os.path.join(BASE, nombre), encoding='utf8').read()
+
 
 def icono(m):
-    nombre, chico = m.group(1), m.group(2)
-    svg = open(os.path.join(ICONOS, nombre + '.svg'), encoding='utf8').read()
+    svg = open(os.path.join(ICONOS, m.group(1) + '.svg'), encoding='utf8').read()
     interior = re.search(r'>\s*(<(?:path|circle|rect|line|polyline|polygon|ellipse).*)</svg>', svg, re.S).group(1)
-    interior = re.sub(r'\s+', ' ', interior).strip()
-    return '<svg class="i%s" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % (' s' if chico else '', interior)
+    return '<svg class="i%s" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % (
+        ' s' if m.group(2) else '', re.sub(r'\s+', ' ', interior).strip())
 
 
 def logo(liquido, aro):
@@ -69,25 +82,93 @@ def logo(liquido, aro):
             '<circle cx="32" cy="32" r="26" fill="none" stroke="%s" stroke-width="6"/></svg>' % (liquido, aro))
 
 
-def main():
-    src = open(os.path.join(BASE, 'index.src.html'), encoding='utf8').read()
-    out = src.replace('{{LOGO_CLARO}}', logo('#E9A98F', '#F5F1EA')).replace('{{LOGO}}', logo('#D0633F', '#143568'))
-    out = out.replace('{{PROVINCIAS}}', ''.join('<option>%s</option>' % p for p in PROVINCIAS))
-    out = out.replace('{{FAQ}}', '\n'.join(
-        '      <details name="faq"%s><summary><span>%s</span>%s</summary><p>%s</p></details>' % (' open' if i == 0 else '', q, MAS, r)
-        for i, (q, r) in enumerate(FAQ)))
-    out = re.sub(r'\{\{ICON:([\w-]+)(?::(s))?\}\}', icono, out)
-    assert '{{' not in out, 'quedaron marcadores sin reemplazar'
-    open(os.path.join(RAIZ, 'index.html'), 'w', encoding='utf8').write(out)
+def cabeza(nombre, p):
+    c = ['<!doctype html>', '<html lang="es-AR">', '<head>', '<meta charset="utf-8">']
+    if nombre == 'index':
+        # Los links cortos ya difundidos (?perfil=productor, etc.) van a la página de creadores, con sus UTM.
+        c.append("<script>if(/^(productor|sommelier|creador)$/.test(new URLSearchParams(location.search).get('perfil')))"
+                 "location.replace('creadores.html'+location.search+location.hash)</script>")
+    if PRODUCCION:
+        c += ['<!-- Etiqueta de Google (Analytics), cuenta hola.enosfera@gmail.com -->',
+              '<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N69BQD7W"></script>',
+              "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date())</script>",
+              '<meta name="google-site-verification" content="CO-fa1ZVTdmmjSr4l2GSYoxXxIWDHpA6FwCOYuh6oeE">']
+    if not PRODUCCION or nombre == 'ingresar':
+        c.append('<meta name="robots" content="noindex, nofollow">')
+    c += ['<meta name="viewport" content="width=device-width, initial-scale=1">',
+          '<title>%s</title>' % p['titulo'],
+          '<meta name="description" content="%s">' % p['desc'],
+          '<meta name="theme-color" content="#F5F1EA">']
+    if PRODUCCION:
+        c += ['<link rel="canonical" href="%s%s">' % (SITIO, p['url']),
+              '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Enosfera">',
+              '<meta property="og:locale" content="es_AR">',
+              '<meta property="og:url" content="%s%s">' % (SITIO, p['url']),
+              '<meta property="og:title" content="%s">' % p['titulo'],
+              '<meta property="og:description" content="%s">' % p['desc'],
+              '<meta property="og:image" content="%sassets/img/og-enosfera-2.jpg">' % SITIO,
+              '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+              '<meta property="og:image:alt" content="Logo de Enosfera y el texto El mundo del vino en tus manos">',
+              '<meta name="twitter:card" content="summary_large_image">',
+              '<link rel="apple-touch-icon" href="assets/img/icono-180.png">']
+    c += ['''<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6.08 30 55.06 44A26 26 0 0 1 6.08 30Z' fill='%23D0633F'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23143568' stroke-width='6'/%3E%3C/svg%3E">''',
+          '<link rel="preconnect" href="https://fonts.googleapis.com">',
+          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Petrona:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">',
+          '<link rel="stylesheet" href="estilos.css">',
+          "<script>if('IntersectionObserver' in window)document.documentElement.classList.add('js-anim');"
+          "window.ENOSFERA={propuesta:%s,endpoint:'%s'}</script>" % ('false' if PRODUCCION else 'true', ENDPOINT if PRODUCCION else ''),
+          '</head>', '<body>']
+    if not PRODUCCION:
+        c.append('<div class="vista">Propuesta en revisión. El formulario se puede probar, pero no envía datos.</div>')
+    inicio = '#inicio' if nombre == 'index' else 'index.html'
+    c.append('''<header class="nav" id="nav">
+  <div class="nav__in">
+    <a class="logo" href="%s" aria-label="Enosfera, ir al inicio">{{LOGO}}<span>enosfera</span></a>
+    <nav class="nav__links" id="nav-links" aria-label="Secciones">%s<a class="solo-menu" href="%s">Ingresar</a></nav>
+    <a class="nav__ing" href="%s">Ingresar</a>
+    <a class="btn btn--p btn--sm" href="%s">%s</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú"><span class="i-m">{{ICON:menu}}</span><span class="i-x">{{ICON:x}}</span></button>
+  </div>
+</header>
+''' % (inicio, ''.join('<a href="%s">%s</a>' % x for x in p['menu']), INGRESAR, INGRESAR, *p['cta']))
+    return '\n'.join(c)
 
-    for nombre, ancho in IMAGENES.items():
-        destino = os.path.join(RAIZ, 'img', nombre)
-        os.makedirs(os.path.dirname(destino), exist_ok=True)
-        # -Z lleva el lado mayor a ese tamaño (los valores son los de cada original o menos).
-        subprocess.run(['sips', '-Z', str(ancho), '-s', 'format', 'jpeg',
-                        '-s', 'formatOptions', '78', os.path.join(FOTOS, nombre), '--out', destino],
-                       check=True, capture_output=True)
-    print('index.html', len(out) // 1024, 'KB ·', len(IMAGENES), 'fotos')
+
+PIE = '''
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div><a class="logo" href="index.html" aria-label="Enosfera, ir al inicio">{{LOGO_CLARO}}<span>enosfera</span></a><p>El mundo del vino en tus manos.</p></div>
+      <nav aria-label="Pie de página"><a href="creadores.html">Para creadores</a><a href="{{LEGALES}}terminos.html">Términos y condiciones</a><a href="{{LEGALES}}privacidad.html">Política de privacidad</a><a href="mailto:hola@enosfera.com.ar">hola@enosfera.com.ar</a></nav>
+    </div>
+    <div class="foot__b"><span>Beber con moderación. Prohibida su venta a menores de 18 años.</span><span>© 2026 Enosfera</span></div>
+  </div>
+</footer>
+<script src="comun.js"></script>
+</body>
+</html>
+'''
+
+
+def main():
+    for nombre, p in PAGINAS.items():
+        out = cabeza(nombre, p) + leer(nombre + '.src.html') + PIE
+        cambios = [('{{FORM_MIEMBRO}}', leer('form-miembro.html').rstrip()), ('{{TRAMPA_Y_ACEPTA}}', leer('trampa.html').strip()),
+                   ('{{LEGALES}}', '' if PRODUCCION else SITIO), ('{{CARGO}}', CARGO),
+                   ('{{PROVINCIAS}}', ''.join('<option>%s</option>' % x for x in PROVINCIAS)),
+                   ('{{FAQ}}', '\n'.join('      <details name="faq"%s><summary><span>%s</span>%s</summary><p>%s</p></details>'
+                                         % (' open' if i == 0 else '', q, MAS, r) for i, (q, r) in enumerate(p['faq']))),
+                   ('{{LOGO_CLARO}}', logo('#E9A98F', '#F5F1EA')), ('{{LOGO}}', logo('#D0633F', '#143568'))]
+        for a, b in cambios:
+            out = out.replace(a, b)
+        out = re.sub(r'\{\{ICON:([\w-]+)(?::(s))?\}\}', icono, out)
+        assert '{{' not in out, 'quedaron marcadores sin reemplazar en ' + nombre
+        open(os.path.join(RAIZ, nombre + '.html'), 'w', encoding='utf8').write(out)
+        print(nombre + '.html', len(out) // 1024, 'KB')
+    for f in ('estilos.css', 'comun.js'):
+        open(os.path.join(RAIZ, f), 'w', encoding='utf8').write(leer(f))
+    print('modo', 'producción' if PRODUCCION else 'propuesta')
 
 
 if __name__ == '__main__':

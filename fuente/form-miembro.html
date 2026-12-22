@@ -1,0 +1,19 @@
+    <form class="form reveal" style="--d:80ms" id="form" data-modo="miembro" novalidate>
+      <div class="f" data-campo="nombre"><label for="f-nombre">Nombre</label><input id="f-nombre" type="text" autocomplete="name"></div>
+      <div class="f" data-campo="email"><label for="f-email">Email</label><input id="f-email" type="email" inputmode="email" placeholder="nombre@ejemplo.com" autocomplete="email"></div>
+      <div><span class="l" id="int-t">¿Qué te interesa? <span class="op">(opcional)</span></span>
+        <div class="chips" role="group" aria-labelledby="int-t">
+          <button class="chip" type="button" aria-pressed="false">Catas</button><button class="chip" type="button" aria-pressed="false">Visitas a bodegas</button><button class="chip" type="button" aria-pressed="false">Cursos</button><button class="chip" type="button" aria-pressed="false">Vinos en preventa</button>
+        </div></div>
+      <div class="f" data-campo="provincia"><label for="f-prov">¿Dónde estás? <span class="op">(opcional)</span></label><select id="f-prov"><option value="">Elegí tu provincia</option>{{PROVINCIAS}}</select></div>
+      {{TRAMPA_Y_ACEPTA}}
+      <div><button class="btn btn--p" type="submit" id="f-enviar">Sumarme gratis</button></div>
+      <p class="aviso-f" id="f-estado" role="status" aria-live="polite"></p>
+      <p class="conf">Solo te escribimos por Enosfera. No compartimos tus datos.</p>
+    </form>
+    <div class="listo" id="listo" tabindex="-1" hidden>
+      <span class="ic">{{ICON:check}}</span>
+      <h3 class="h3">¡Listo<span id="listo-nombre"></span>! Ya estás en la lista.</h3>
+      <p>Te mandamos un email para confirmarlo. Cuando puedas entrar a Enosfera, te escribimos a esa dirección.</p>
+      <div class="acciones"><a class="btn btn--s" target="_blank" rel="noopener" href="https://wa.me/?text=Mir%C3%A1%20Enosfera%3A%20catas%2C%20visitas%20y%20vinos%2C%20directo%20de%20quienes%20los%20hacen.%20https%3A%2F%2Fenosfera.com.ar%2F">Contale a alguien por WhatsApp</a></div>
+    </div>
