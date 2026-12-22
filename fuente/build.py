@@ -175,6 +175,8 @@ def main():
         # La versión en la dirección evita que quien ya visitó la página vea estilos o código viejos.
         for f in ('estilos.css', 'comun.js'):
             out = out.replace('"%s"' % f, '"%s?v=%s"' % (f, hashlib.md5(leer(f).encode()).hexdigest()[:8]))
+        if nombre == 'ingresar':  # el formulario es lo primero que se ve: sin animación de entrada
+            out = out.replace('class="form reveal"', 'class="form"')
         assert '{{' not in out, 'quedaron marcadores sin reemplazar en ' + nombre
         open(os.path.join(RAIZ, nombre + '.html'), 'w', encoding='utf8').write(out)
         print(nombre + '.html', len(out) // 1024, 'KB')

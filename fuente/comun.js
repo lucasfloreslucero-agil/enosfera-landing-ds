@@ -29,14 +29,15 @@
     precio.addEventListener('blur',function(){precio.value=pesos(cuenta())});
   }
 
-  // "¿Cómo preferís conectar?": cada clic se registra en Analytics sin pedir datos (un evento por opción)
-  // y, si la persona después se suma, su elección viaja en la columna Intereses de la planilla.
-  var PREF={aprender:'aprender sobre vino',apoyar:'apoyar proyectos'}, pref='';
+  // Interés: cada clic se registra en Analytics sin pedir datos (un evento por opción). Los botones de la página
+  // dejan la opción elegida en el formulario, y la elección de quien se suma va a la columna Intereses de la planilla.
+  var PREF={aprender:'aprender sobre vino',apoyar:'apoyar proyectos'};
+  var medir=function(ev){if(!CFG.propuesta&&typeof window.gtag==='function')window.gtag('event',ev)};
   $$('[data-pref]').forEach(function(a){a.addEventListener('click',function(){
-    pref=a.dataset.pref;
-    var t=$('#f-pref');if(t){t.textContent='Elegiste '+PREF[pref]+'. Sumate y te avisamos.';t.hidden=false}
-    if(!CFG.propuesta&&typeof window.gtag==='function')window.gtag('event','prefiere_'+pref);
+    var r=$('#form input[name="pref"][value="'+a.dataset.pref+'"]');if(r)r.checked=true;
+    medir('prefiere_'+a.dataset.pref);
   })});
+  $$('[data-ev]').forEach(function(a){a.addEventListener('click',function(){medir(a.dataset.ev)})});
 
   // Formulario
   var form=$('#form');
@@ -45,7 +46,6 @@
     var DEMO=Q.get('demo')||(CFG.propuesta?'ok':'');
     var val=function(id){var e=$('#'+id);return e?e.value.trim():''};
     var ORIGEN=(function(){var p=[];['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(Q.get(k))p.push(Q.get(k))});if(p.length)return p.join(' / ');try{var r=document.referrer?new URL(document.referrer).hostname:'';if(r&&r!==location.hostname)return 'referido: '+r}catch(e){}return 'directo'})();
-    $$('.chip',form).forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')})});
     var error=function(k,msg){
       var w=$('[data-campo="'+k+'"]',form);if(!w)return;
       var e=$('.err',w);if(!e){e=document.createElement('p');e.className='err';e.id='err-'+k;w.appendChild(e)}
@@ -56,14 +56,16 @@
     var estado=function(clase,txt){var e=$('#f-estado');e.className='aviso-f'+(clase?' '+clase:'');e.textContent=txt||''};
     form.addEventListener('submit',function(ev){
       ev.preventDefault(); if(enviando)return;
+      var pref=$('input[name="pref"]:checked',form);
       var v={modo:esMiembro?'Miembro':'Proyecto',perfil:esMiembro?'Miembro':val('f-perfil'),nombre:val('f-nombre'),email:val('f-email'),
         whatsapp:val('f-wa'),provincia:val('f-prov'),red:val('f-red'),comunidad:'',
-        intereses:(pref?['Prefiere '+PREF[pref]]:[]).concat($$('.chip[aria-pressed="true"]',form).map(function(b){return b.textContent})),proyecto:'',comercializa:val('f-hoy'),
+        intereses:pref?['Prefiere '+PREF[pref.value]]:[],proyecto:'',comercializa:val('f-hoy'),
         recorrido:esMiembro?'Público general':(RECORRIDO[perfil]||'Página de anfitriones'),origen:ORIGEN,acepta:$('#f-acepta').checked,
         landing:'enosfera.com.ar',sitio:val('f-sitio')};
       v.tipo=v.perfil;
       var err={};
-      if(!v.nombre)err.nombre=esMiembro?'Ingresá tu nombre.':'Ingresá tu nombre y apellido.';
+      if(esMiembro?!/\S\s+\S/.test(v.nombre):!v.nombre)err.nombre='Ingresá tu nombre y apellido.';
+      if(esMiembro&&!pref)err.pref='Elegí una de las dos opciones.';
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email))err.email='Revisá el email: parece incompleto.';
       if(!esMiembro){
         if(!v.perfil)err.perfil='Elegí el perfil que mejor te describe.';
@@ -72,7 +74,7 @@
         if(!v.provincia)err.provincia='Elegí tu provincia.';
       }
       if(!v.acepta)err.acepta='Para continuar, tenés que ser mayor de 18 años y aceptar los términos.';
-      ['perfil','nombre','email','whatsapp','red','provincia','acepta'].forEach(function(k){error(k,err[k])});
+      ['perfil','nombre','email','pref','whatsapp','red','provincia','acepta'].forEach(function(k){error(k,err[k])});
       if(Object.keys(err).length){estado('error','Faltan algunos datos. Revisá los campos marcados.');$('[aria-invalid="true"]',form).focus();return}
       enviando=true;btn.disabled=true;btn.textContent='Enviando…';estado('','');
       var envio=DEMO?new Promise(function(ok,no){setTimeout(DEMO==='error'?no:ok,700)}):

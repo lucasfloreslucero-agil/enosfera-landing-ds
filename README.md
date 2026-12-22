@@ -19,7 +19,7 @@ Propuesta en revisión. Se ve en https://lucasfloreslucero-agil.github.io/enosfe
 - **Preventas con precio diferencial**: siempre más bajo que el del día en que el producto sale a la venta. Se presenta como apoyo a un proyecto mediante una compra anticipada, nunca como financiación ni inversión.
 - **El título explica la plataforma**, no solo la idea de marca. "El mundo del vino en tus manos" queda arriba del título y en el pie.
 - **Una acción por página:** sumarse o postularse.
-- **Menos campos para miembros:** nombre, email y casilla legal. Intereses y provincia son opcionales. La postulación conserva los datos que el equipo necesita para evaluar.
+- **Menos campos para miembros:** nombre y apellido, email, cómo prefiere conectar (aprender o apoyar) y casilla legal. La provincia es opcional. La postulación conserva los datos que el equipo necesita para evaluar.
 - **El negocio se explica con números:** una calculadora muestra el precio final, el cargo y las ventas.
 - **Video de 30 segundos** debajo de la portada (`video/enosfera.mp4`), con música y sin voz. "Mirá cómo funciona" lo reproduce; no se descarga hasta que alguien le da play.
 - **Sin cifras de comunidad ni testimonios** hasta tener reales. Los ejemplos no llevan aclaración: se sobreentiende.
@@ -42,4 +42,5 @@ En `fuente/build.py`: `APP_URL` es la dirección de la app (vacía, "Ingresar" l
 "¿Y vos, cómo preferís conectar con tus anfitriones?" lleva al formulario y registra la elección:
 
 - **Clic anónimo:** eventos `prefiere_aprender` y `prefiere_apoyar` en Analytics (Informes → Eventos). Solo en producción.
+- **"Quiero ser anfitrión"** en el formulario lleva a `anfitriones.html` y registra `quiere_ser_anfitrion`.
 - **Quien se suma:** la elección se guarda en la columna Intereses de la planilla ("Prefiere aprender sobre vino" o "Prefiere apoyar proyectos").
