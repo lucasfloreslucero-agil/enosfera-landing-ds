@@ -5,14 +5,14 @@
 <script>if(/^(productor|sommelier|creador)$/.test(new URLSearchParams(location.search).get('perfil')))location.replace('anfitriones.html'+location.search+location.hash)</script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Enosfera · Catas, visitas y vinos, directo de quienes los hacen</title>
-<meta name="description" content="Seguí a bodegas, sommeliers y creadores de contenido, reservá catas y visitas, y comprá vinos en preventa. Todo en Enosfera.">
+<title>Enosfera · Seguí a quienes hacen y comparten el vino</title>
+<meta name="description" content="Seguí gratis a bodegas, sommeliers y creadores de contenido. Aprendé sobre vino con ellos y, si querés, apoyá sus proyectos en preventa.">
 <meta name="theme-color" content="#F5F1EA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6.08 30 55.06 44A26 26 0 0 1 6.08 30Z' fill='%23D0633F'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23143568' stroke-width='6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Petrona:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
-<link rel="stylesheet" href="estilos.css?v=e99b84b2">
+<link rel="stylesheet" href="estilos.css?v=2f256045">
 <script>if('IntersectionObserver' in window)document.documentElement.classList.add('js-anim');window.ENOSFERA={propuesta:true,endpoint:''}</script>
 </head>
 <body>
@@ -20,7 +20,7 @@
 <header class="nav" id="nav">
   <div class="nav__in">
     <a class="logo" href="#inicio" aria-label="Enosfera, ir al inicio"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M6.08 30 55.06 44A26 26 0 0 1 6.08 30Z" fill="#D0633F"/><circle cx="32" cy="32" r="26" fill="none" stroke="#143568" stroke-width="6"/></svg><span>enosfera</span></a>
-    <nav class="nav__links" id="nav-links" aria-label="Secciones"><a href="#que-hacer">Qué podés hacer</a><a href="#como-funciona">Cómo funciona</a><a href="#preguntas">Preguntas</a><a href="anfitriones.html">Para anfitriones</a><a class="solo-menu" href="ingresar.html">Ingresar</a></nav>
+    <nav class="nav__links" id="nav-links" aria-label="Secciones"><a href="#anfitriones">Qué es un anfitrión</a><a href="#aprender">Aprender</a><a href="#preventas">Preventas</a><a href="#preguntas">Preguntas</a><a href="anfitriones.html">Ser anfitrión</a><a class="solo-menu" href="ingresar.html">Ingresar</a></nav>
     <a class="nav__ing" href="ingresar.html">Ingresar</a>
     <a class="btn btn--p btn--sm" href="#sumate">Sumate gratis</a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú"><span class="i-m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></span><span class="i-x"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></span></button>
@@ -31,21 +31,20 @@
   <div class="wrap hero__grid">
     <div>
       <div class="eyebrow">El mundo del vino en tus manos</div>
-      <h1 class="display">Catas, visitas y vinos, directo de <em>quienes los hacen.</em></h1>
-      <p class="lead">Seguí a nuestros anfitriones: bodegas, sommeliers y creadores de contenido. Reservá tu lugar en sus experiencias y comprá sus vinos antes que nadie.</p>
+      <h1 class="display">Seguí a quienes <em>hacen y comparten el vino.</em></h1>
+      <p class="lead">Los llamamos <b>anfitriones</b>: son bodegas, sommeliers y creadores de contenido. Seguilos gratis, aprendé con ellos y, si un proyecto te gusta, apoyalo.</p>
       <div class="hero__acts">
         <a class="btn btn--p" href="#sumate">Sumate gratis <svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
         <a class="btn btn--s" href="#video-enosfera" data-ver-video><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg> Mirá cómo funciona</a>
       </div>
-      <ul class="garantias"><li><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Sumarte no tiene costo</li><li><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>No hace falta saber de vino</li><li><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Pagás con Mercado Pago</li></ul>
+      <ul class="garantias"><li><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Seguir es gratis</li><li><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>No hace falta saber de vino</li><li><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Comprar es opcional</li></ul>
       <div class="puerta"><span>¿Tenés una bodega, das catas o creás contenido?</span><a href="anfitriones.html">Conocé Enosfera para anfitriones <svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div>
     </div>
     <div class="hero__photo">
       <div class="ph"><img src="img/hero-racimo.jpg" alt="Una mano sostiene un racimo de uvas en un viñedo" width="840" height="1280" fetchpriority="high"></div>
-      <div class="flota" role="img" aria-label="Cata de malbec de altura con Lucía Barrera, sábado 13 de marzo a las 19, precio final $ 38.000, quedan 4 de 12 lugares">
-        <div class="ctitle">Cata de malbec de altura</div>
-        <ul class="meta"><li><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></svg>Sáb 13/03 · 19:00</li><li><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg>Chacras de Coria, Mendoza</li></ul>
-        <div class="xc__pie"><span class="precio"><small>Precio final</small><b>$ 38.000</b></span><span class="cupo__t"><b>Quedan 4</b> lugares</span></div>
+      <div class="flota flota--anf">
+        <span class="av av--xl" style="background-image:url(img/personas/lucia.jpg)"></span>
+        <div><b class="ctitle">Lucía Barrera</b><p>Sommelier</p><span class="tag tag--ok"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Siguiendo</span></div>
       </div>
     </div>
   </div>
@@ -53,7 +52,7 @@
 
 <section class="sec" id="video">
   <div class="wrap">
-    <div class="sechead reveal"><div class="eyebrow">Enosfera en 30 segundos</div><h2 class="h2">Seguí, reservá y comprá desde un solo lugar.</h2></div>
+    <div class="sechead reveal"><div class="eyebrow">Enosfera en 30 segundos</div><h2 class="h2">Todo empieza por seguir a alguien.</h2></div>
     <div class="vid reveal">
       <video id="video-enosfera" controls playsinline preload="none" poster="img/video-portada.jpg" width="1920" height="1080" aria-label="Video de Enosfera, 30 segundos, con música y sin voz: seguir a anfitriones, aprender, reservar o regalar un lugar y comprar vinos en preventa">
         <source src="video/enosfera.mp4" type="video/mp4">
@@ -63,84 +62,74 @@
   </div>
 </section>
 
-<section class="sec" id="que-hacer">
-  <div class="wrap">
-    <div class="sechead reveal"><div class="eyebrow">Qué podés hacer</div><h2 class="h2">Tres formas de acercarte al vino.</h2></div>
-    <div class="tres">
-
-      <div class="reveal">
-        <div class="feat__h"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 22h8" /> <path d="M7 10h10" /> <path d="M12 15v7" /> <path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z" /></svg><h3 class="ctitle">Viví una experiencia</h3></div>
-        <p class="feat__p">Catas, visitas a bodegas y encuentros, presenciales u online. Elegís la fecha y reservás tu lugar.</p>
-        <article aria-label="Cata de malbec de altura">
-          <div class="xc__media"><img src="img/cata-mesa.jpg" alt="" loading="lazy"><div class="xc__date"><b>13</b><span>MAR</span></div><span class="xc__tag tag"><i class="dot"></i>Últimos lugares</span></div>
-          <div class="xc__body">
-            <h4 class="ctitle">Cata de malbec de altura</h4>
-            <p class="xc__by"><span class="av av--sm" style="background-image:url(img/personas/lucia.jpg)"></span>con Lucía Barrera, sommelier</p>
-            <div class="cupo"><div class="cupo__t"><b>Quedan 4</b> de 12 lugares</div><div class="cupo__s" aria-hidden="true"><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i></i><i></i><i></i></div></div>
-            <div class="xc__pie"><span class="precio"><small>Precio final</small><b>$ 38.000</b></span></div>
-          </div>
-        </article>
-      </div>
-
-      <div class="reveal" style="--d:80ms">
-        <div class="feat__h"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg><h3 class="ctitle">Aprendé a tu ritmo</h3></div>
-        <p class="feat__p">Publicaciones gratis y cursos de pago único, contados por gente que trabaja con el vino.</p>
-        <article aria-label="Iniciación a la cata, en cinco videos">
-          <div class="xc__media"><img src="img/copas-barricas.jpg" alt="" loading="lazy"><span class="xc__tag tag"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>5 videos</span></div>
-          <div class="xc__body">
-            <h4 class="ctitle">Iniciación a la cata</h4>
-            <p class="xc__by"><span class="av av--sm" style="background-image:url(img/personas/tomas.jpg)"></span>de Tomás Ibarra, enólogo</p>
-            <p class="prev">Cómo servir, qué mirar y qué buscar en la copa antes del primer sorbo.</p>
-            <div class="xc__pie"><span class="precio"><small>Pago único</small><b>$ 9.500</b></span></div>
-          </div>
-        </article>
-      </div>
-
-      <div class="reveal" style="--d:160ms">
-        <div class="feat__h"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></svg><h3 class="ctitle">Comprá antes que nadie</h3></div>
-        <p class="feat__p">Vinos en preventa: los pedís antes de que salgan y los retirás cuando están listos.</p>
-        <article aria-label="Preventa de Criolla, primera cosecha">
-          <div class="xc__media"><img src="img/cosecha-cajon.jpg" alt="" loading="lazy"><span class="xc__tag xc__tag--l tag tag--pre"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></svg>Preventa</span></div>
-          <div class="xc__body">
-            <h4 class="ctitle">Criolla, primera cosecha</h4>
-            <p class="xc__by">de Finca Dos Acequias</p>
-            <div class="prog prog--mini"><div class="prog__n">86<span>de 100 cajas</span></div><div class="bar" role="img" aria-label="86 cajas compradas sobre un mínimo de 100"><div class="fill" style="width:86%"></div></div></div>
-            <div class="xc__pie"><span class="precio"><small>Precio final · caja de tres</small><b>$ 54.000</b></span></div>
-          </div>
-        </article>
-      </div>
-
+<section class="sec" id="anfitriones">
+  <div class="wrap mb mb--tel">
+    <div class="reveal">
+      <div class="tel"><div><img src="img/app-espacio.jpg" alt="Pantalla de Enosfera en el celular: el espacio de una sommelier, con su presentación, sus valoraciones y el botón Seguir" loading="lazy" width="640" height="1296"></div></div>
+      <p class="cap">El espacio de una anfitriona.</p>
+    </div>
+    <div class="reveal" style="--d:80ms">
+      <div class="eyebrow">Primero, seguí</div>
+      <h2 class="h2" style="margin-top:12px">¿Qué es un anfitrión?</h2>
+      <p class="lead" style="margin-top:16px">Alguien que hace vino o sabe de vino, y lo comparte con vos. Cada anfitrión tiene su espacio en Enosfera. Hay de tres tipos:</p>
+      <ul class="filas">
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 5V2l-5.89 5.89" /> <circle cx="16.6" cy="15.89" r="3" /> <circle cx="8.11" cy="7.4" r="3" /> <circle cx="12.35" cy="11.65" r="3" /> <circle cx="13.91" cy="5.85" r="3" /> <circle cx="18.15" cy="10.09" r="3" /> <circle cx="6.56" cy="13.2" r="3" /> <circle cx="10.8" cy="17.44" r="3" /> <circle cx="5" cy="19" r="3" /></svg><div><b>Bodegas y productores</b><p>Hacen el vino y te cuentan cómo.</p></div></li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 22h8" /> <path d="M7 10h10" /> <path d="M12 15v7" /> <path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z" /></svg><div><b>Sommeliers y docentes</b><p>Te enseñan a probarlo y a elegirlo.</p></div></li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></svg><div><b>Creadores de contenido</b><p>Te acercan historias, notas y videos.</p></div></li>
+      </ul>
+      <p class="lead" style="margin-top:28px"><b>Seguirlos es gratis.</b> Te enterás de lo que publican y podés quedarte solo con eso.</p>
     </div>
   </div>
 </section>
 
-<section class="sec" id="como-funciona">
-  <div class="wrap mb mb--tel">
-    <div class="reveal">
-      <div class="tel"><div><img src="img/app-espacio.jpg" alt="Pantalla de Enosfera en el celular: el espacio de una sommelier, con su presentación, sus valoraciones y el botón Seguir" loading="lazy" width="640" height="1296"></div></div>
-      <p class="cap">Así se ve un espacio en Enosfera.</p>
+<section class="sec" id="que-hacer">
+  <div class="wrap">
+    <div class="sechead reveal"><div class="eyebrow">Después, vos elegís</div><h2 class="h2">Dos opciones distintas. Ninguna es obligatoria.</h2></div>
+    <div class="vias">
+
+      <article class="via reveal" id="aprender">
+        <div class="via__foto"><img src="img/cata-mesa.jpg" alt="Una mesa preparada para una cata" loading="lazy"></div>
+        <div class="via__c">
+          <span class="tag"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 22h8" /> <path d="M7 10h10" /> <path d="M12 15v7" /> <path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z" /></svg>Con cualquier anfitrión</span>
+          <h3 class="h2">Aprendé sobre vino</h3>
+          <p>Cada anfitrión enseña a su manera:</p>
+          <ul class="via__l">
+            <li><b>En una bodega</b>Visitas y degustaciones.</li>
+            <li><b>Con sommeliers y docentes</b>Catas, maridajes y cursos.</li>
+            <li><b>Con creadores de contenido</b>Publicaciones gratis, contenidos exclusivos y encuentros.</li>
+          </ul>
+          <p class="via__f">Elegís lo que te interesa. Si tiene costo, ves el precio final antes de pagar.</p>
+        </div>
+      </article>
+
+      <article class="via via--pre reveal" id="preventas" style="--d:80ms">
+        <div class="via__foto"><img src="img/cosecha-cajon.jpg" alt="Uvas recién cosechadas en un cajón" loading="lazy"></div>
+        <div class="via__c">
+          <span class="tag"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></svg>Con bodegas y productores</span>
+          <h3 class="h2">Apoyá un proyecto</h3>
+          <p>En una preventa comprás un vino antes de que salga:</p>
+          <ul class="via__l">
+            <li><b>Ayudás a que se haga</b>Tu compra anticipada le permite producirlo.</li>
+            <li><b>Accedés a un precio diferencial</b>Es para quienes compran en la preventa.</li>
+            <li><b>Si no llega a su mínimo, te devuelven el 100 %</b>Si llega, retirás tu vino cuando está listo.</li>
+          </ul>
+          <p class="via__f">Es una compra anticipada, no una inversión.</p>
+        </div>
+      </article>
+
     </div>
-    <div class="reveal" style="--d:80ms">
-      <div class="eyebrow">Cómo funciona</div>
-      <h2 class="h2" style="margin-top:12px">Lo elegís, lo pagás y lo disfrutás.</h2>
-      <ol class="pasos pasos--claro">
-        <li><span>1</span><div><b>Descubrí a quién seguir.</b><p>Cada anfitrión tiene su espacio, con lo que publica, lo que ofrece y las valoraciones de quienes ya fueron.</p></div></li>
-        <li><span>2</span><div><b>Reservá o comprá.</b><p>Ves el precio final desde el principio y pagás con Mercado Pago.</p></div></li>
-        <li><span>3</span><div><b>Presentá tu comprobante.</b><p>Con tu comprobante digital entrás a la cata o retirás tu vino.</p></div></li>
-      </ol>
-      <div style="margin-top:32px"><a class="btn btn--p" href="#sumate">Sumate gratis <svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div>
-    </div>
+    <div class="vias__p reveal"><p class="lead"><b>No hace falta participar de una preventa para usar Enosfera.</b> Podés solo seguir a tus anfitriones, aprender con ellos o apoyar un proyecto cuando quieras.</p><a class="btn btn--p" href="#sumate">Sumate gratis <svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div>
   </div>
 </section>
 
 <section class="sec noche" id="tranquilidad">
   <div class="wrap">
-    <div class="sechead reveal"><div class="eyebrow">Comprar en Enosfera</div><h2 class="h2">Sabés qué comprás, a quién y qué pasa si algo cambia.</h2></div>
+    <div class="sechead reveal"><div class="eyebrow">Si decidís comprar</div><h2 class="h2">Sabés qué comprás, a quién y qué pasa si algo cambia.</h2></div>
     <ul class="calma reveal">
       <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 16H8" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></svg><div><b>El precio que ves es el que pagás</b><p>El cargo por servicio ya está incluido en el precio final.</p></div></li>
       <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></svg><div><b>Si se cancela, te devuelven el 100 %</b><p>Vale para las experiencias canceladas y para las preventas que no llegan a su mínimo.</p></div></li>
       <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><div><b>Valoraciones de quienes fueron</b><p>Solo puede opinar quien compró y ya vivió la experiencia.</p></div></li>
-      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14" /> <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /> <rect x="3" y="7" width="18" height="4" rx="1" /></svg><div><b>Podés regalar tu lugar</b><p>Si no podés ir, se lo pasás a otra persona sin costo.</p></div></li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14" /> <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /> <rect x="3" y="7" width="18" height="4" rx="1" /></svg><div><b>Podés regalar tu lugar</b><p>Si no podés ir a una experiencia, se lo pasás a otra persona sin costo.</p></div></li>
     </ul>
   </div>
 </section>
@@ -161,10 +150,12 @@
   <div class="wrap faqw">
     <div class="reveal"><div class="eyebrow">Preguntas frecuentes</div><h2 class="h2" style="margin-top:12px">Antes de sumarte.</h2><p class="lead" style="margin-top:16px">¿Te quedó alguna duda? Escribinos a <a href="mailto:hola@enosfera.com.ar">hola@enosfera.com.ar</a>.</p></div>
     <div class="faq reveal" style="--d:80ms">
-      <details name="faq" open><summary><span>¿Cuánto cuesta?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></summary><p>Sumarte, seguir a quienes te interesan y leer sus publicaciones abiertas no tiene costo. Pagás solo si reservás o comprás algo, y el precio final que ves ya incluye el cargo por servicio de Enosfera.</p></details>
+      <details name="faq" open><summary><span>¿Qué es un anfitrión?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></summary><p>Es quien hace vino o sabe de vino y lo comparte en Enosfera: una bodega, un productor, una sommelier, un docente o alguien que crea contenido. Cada anfitrión tiene su espacio, y seguirlo es gratis.</p></details>
+      <details name="faq"><summary><span>¿Tengo que comprar algo para usar Enosfera?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></summary><p>No. Podés seguir a tus anfitriones y leer sus publicaciones abiertas sin pagar nada. Las catas, los cursos y las preventas son opcionales, y cada una va por separado.</p></details>
+      <details name="faq"><summary><span>¿Cuánto cuesta?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></summary><p>Sumarte, seguir a quienes te interesan y leer sus publicaciones abiertas no tiene costo. Pagás solo si reservás o comprás algo, y el precio final que ves ya incluye el cargo por servicio de Enosfera.</p></details>
       <details name="faq"><summary><span>¿Cuándo puedo entrar?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></summary><p>Estamos abriendo de a poco. Dejanos tu email y te escribimos cuando puedas entrar.</p></details>
       <details name="faq"><summary><span>¿Tengo que saber de vino?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></summary><p>No. Hay propuestas para quien recién empieza y para quien ya tiene camino recorrido.</p></details>
-      <details name="faq"><summary><span>¿Cómo funciona una preventa?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></summary><p>Comprás un vino antes de que esté listo. Si la preventa llega a su cantidad mínima, se confirma y retirás tu compra con tu comprobante digital. Si no llega, se devuelve el 100 %. Es una compra anticipada, no una inversión.</p></details>
+      <details name="faq"><summary><span>¿Cómo funciona una preventa?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></summary><p>Es una forma de apoyar a quien hace el vino: lo comprás antes de que esté listo y accedés a un precio diferencial. Si la preventa llega a su cantidad mínima, se confirma y retirás tu compra con tu comprobante digital. Si no llega, se devuelve el 100 %. Es una compra anticipada, no una inversión.</p></details>
       <details name="faq"><summary><span>¿Qué pasa si se cancela una experiencia?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></summary><p>Se devuelve el importe total a quienes compraron, incluido el cargo por servicio.</p></details>
       <details name="faq"><summary><span>¿Puedo regalar mi lugar?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></summary><p>Sí, sin costo y hasta 3 veces por comprobante. La otra persona tiene que aceptarlo y, una vez aceptado, no se puede revertir. No se permite la reventa.</p></details>
     </div>
@@ -196,7 +187,7 @@
       <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span>
       <h3 class="h3">¡Listo<span id="listo-nombre"></span>! Ya estás en la lista.</h3>
       <p>Te mandamos un email para confirmarlo. Cuando puedas entrar a Enosfera, te escribimos a esa dirección.</p>
-      <div class="acciones"><a class="btn btn--s" target="_blank" rel="noopener" href="https://wa.me/?text=Mir%C3%A1%20Enosfera%3A%20catas%2C%20visitas%20y%20vinos%2C%20directo%20de%20quienes%20los%20hacen.%20https%3A%2F%2Fenosfera.com.ar%2F">Contale a alguien por WhatsApp</a></div>
+      <div class="acciones"><a class="btn btn--s" target="_blank" rel="noopener" href="https://wa.me/?text=Mir%C3%A1%20Enosfera%3A%20segu%C3%AD%20a%20quienes%20hacen%20y%20comparten%20el%20vino.%20https%3A%2F%2Fenosfera.com.ar%2F">Contale a alguien por WhatsApp</a></div>
     </div>
   </div>
 </section>

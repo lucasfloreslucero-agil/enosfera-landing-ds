@@ -27,10 +27,12 @@ PROVINCIAS = ['Buenos Aires', 'Ciudad de Buenos Aires', 'Catamarca', 'Chaco', 'C
               'Tierra del Fuego', 'Tucumán', 'Fuera de Argentina']
 
 FAQ_PUBLICO = [
+    ('¿Qué es un anfitrión?', 'Es quien hace vino o sabe de vino y lo comparte en Enosfera: una bodega, un productor, una sommelier, un docente o alguien que crea contenido. Cada anfitrión tiene su espacio, y seguirlo es gratis.'),
+    ('¿Tengo que comprar algo para usar Enosfera?', 'No. Podés seguir a tus anfitriones y leer sus publicaciones abiertas sin pagar nada. Las catas, los cursos y las preventas son opcionales, y cada una va por separado.'),
     ('¿Cuánto cuesta?', 'Sumarte, seguir a quienes te interesan y leer sus publicaciones abiertas no tiene costo. Pagás solo si reservás o comprás algo, y el precio final que ves ya incluye el cargo por servicio de Enosfera.'),
     ('¿Cuándo puedo entrar?', 'Estamos abriendo de a poco. Dejanos tu email y te escribimos cuando puedas entrar.'),
     ('¿Tengo que saber de vino?', 'No. Hay propuestas para quien recién empieza y para quien ya tiene camino recorrido.'),
-    ('¿Cómo funciona una preventa?', 'Comprás un vino antes de que esté listo. Si la preventa llega a su cantidad mínima, se confirma y retirás tu compra con tu comprobante digital. Si no llega, se devuelve el 100 %. Es una compra anticipada, no una inversión.'),
+    ('¿Cómo funciona una preventa?', 'Es una forma de apoyar a quien hace el vino: lo comprás antes de que esté listo y accedés a un precio diferencial. Si la preventa llega a su cantidad mínima, se confirma y retirás tu compra con tu comprobante digital. Si no llega, se devuelve el 100 %. Es una compra anticipada, no una inversión.'),
     ('¿Qué pasa si se cancela una experiencia?', 'Se devuelve el importe total a quienes compraron, incluido el cargo por servicio.'),
     ('¿Puedo regalar mi lugar?', 'Sí, sin costo y hasta 3 veces por comprobante. La otra persona tiene que aceptarlo y, una vez aceptado, no se puede revertir. No se permite la reventa.'),
 ]
@@ -39,7 +41,7 @@ FAQ_CREADORES = [
     ('¿Cuándo tengo la plata?', 'Se acredita en tu cuenta de Mercado Pago, según el plazo de acreditación configurado en esa cuenta.'),
     ('¿Tengo que dejar mis redes?', 'No. Seguís publicando donde quieras y sumás tu espacio en Enosfera para organizar tus propuestas y cobrar.'),
     ('¿Mi comunidad sigue siendo mía?', 'Sí. Tu espacio lleva tu nombre, los contenidos que publicás son tuyos y tu comunidad puede seguirte también en tus otros canales.'),
-    ('¿Quién puede lanzar una preventa?', 'Quienes hacen el vino, como bodegas, productores, fincas y comercios, con productos propios. Cada preventa tiene un objetivo y dura hasta 30 días.'),
+    ('¿Quién puede lanzar una preventa?', 'Quienes hacen el vino, como bodegas, productores, fincas y comercios, con productos propios. Cada preventa tiene un objetivo, un precio diferencial para quienes compran por anticipado y dura hasta 30 días.'),
     ('¿Qué pasa si cancelo una experiencia?', 'Se devuelve el importe total a las personas que compraron, incluido el cargo por servicio.'),
     ('¿Cómo funcionan las valoraciones?', 'Quienes participan de una propuesta pueden valorarla después de vivirla. Las valoraciones se muestran en tu espacio y construyen tu reputación.'),
 ]
@@ -48,11 +50,11 @@ MAS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path cla
 INGRESAR = APP_URL.rstrip('/') + '/ingresar' if APP_URL else 'ingresar.html'
 PAGINAS = {
     'index': dict(
-        titulo='Enosfera · Catas, visitas y vinos, directo de quienes los hacen',
-        desc='Seguí a bodegas, sommeliers y creadores de contenido, reservá catas y visitas, y comprá vinos en preventa. Todo en Enosfera.',
+        titulo='Enosfera · Seguí a quienes hacen y comparten el vino',
+        desc='Seguí gratis a bodegas, sommeliers y creadores de contenido. Aprendé sobre vino con ellos y, si querés, apoyá sus proyectos en preventa.',
         faq=FAQ_PUBLICO, url='', cta=('#sumate', 'Sumate gratis'),
-        menu=[('#que-hacer', 'Qué podés hacer'), ('#como-funciona', 'Cómo funciona'), ('#preguntas', 'Preguntas'),
-              ('anfitriones.html', 'Para anfitriones')]),
+        menu=[('#anfitriones', 'Qué es un anfitrión'), ('#aprender', 'Aprender'), ('#preventas', 'Preventas'), ('#preguntas', 'Preguntas'),
+              ('anfitriones.html', 'Ser anfitrión')]),
     'anfitriones': dict(
         titulo='Enosfera para anfitriones · Vendé tus catas, cursos y vinos',
         desc='Un espacio con tu nombre para publicar, llenar tus experiencias y cobrar con Mercado Pago. Para bodegas, sommeliers y creadores de contenido.',
