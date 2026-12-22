@@ -9,9 +9,9 @@
   $$('#nav-links a').forEach(function(a){a.addEventListener('click',function(){abrir(false)})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('abierto')){abrir(false);menu.focus()}});
 
-  // Anfitriones: ?perfil=productor|sommelier|creador pone su columna primero y lo deja elegido en el formulario
-  var PERFIL={productor:'Productor/a o bodega',sommelier:'Sommelier',creador:'Creador/a de contenido'};
-  var RECORRIDO={productor:'Productor',sommelier:'Sommelier',creador:'Creador de contenido'};
+  // Anfitriones: ?perfil=productor|vinoteca|sommelier|creador pone su columna primero y lo deja elegido en el formulario
+  var PERFIL={productor:'Productor/a o bodega',vinoteca:'Vinoteca o comercio',sommelier:'Sommelier',creador:'Creador/a de contenido'};
+  var RECORRIDO={productor:'Productor',vinoteca:'Vinoteca',sommelier:'Sommelier',creador:'Creador de contenido'};
   var perfil=PERFIL.hasOwnProperty(Q.get('perfil'))?Q.get('perfil'):'';
   if(perfil&&$('#quien')){var col=$('[data-perfil="'+perfil+'"]');col.parentNode.prepend(col);$('#f-perfil').value=PERFIL[perfil]}
 

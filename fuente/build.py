@@ -38,12 +38,14 @@ FAQ_PUBLICO = [
 ]
 FAQ_CREADORES = [
     ('¿Cuánto cuesta, de punta a punta?', 'Postularte y abrir tu espacio no tiene costo. Cuando vendés, quien compra paga un cargo por servicio del ' + CARGO + ' %, que ya está incluido en el precio final que ve. De tu lado, solo se descuenta la comisión de Mercado Pago.'),
+    ('¿Qué hace un anfitrión en Enosfera?', 'Abre su espacio, publica lo que sabe y ofrece catas, visitas, cursos o encuentros. Si hace vino, también puede lanzar preventas. Su comunidad lo sigue gratis.'),
     ('¿Cuándo tengo la plata?', 'Se acredita en tu cuenta de Mercado Pago, según el plazo de acreditación configurado en esa cuenta.'),
     ('¿Tengo que dejar mis redes?', 'No. Seguís publicando donde quieras y sumás tu espacio en Enosfera para organizar tus propuestas y cobrar.'),
     ('¿Mi comunidad sigue siendo mía?', 'Sí. Tu espacio lleva tu nombre, los contenidos que publicás son tuyos y tu comunidad puede seguirte también en tus otros canales.'),
     ('¿Tengo que ser profesional del vino?', 'No hace falta un título. Si tenés una vinoteca, un proyecto o una comunidad y algo para compartir sobre vino, podés postularte. Leemos cada postulación.'),
     ('¿Quién puede lanzar una preventa?', 'Quienes hacen el vino, como bodegas, productores y fincas, con productos propios. Cada preventa tiene un objetivo, un precio más bajo que el de lanzamiento y dura hasta 30 días.'),
     ('¿Qué pasa si cancelo una experiencia?', 'Se devuelve el importe total a las personas que compraron, incluido el cargo por servicio.'),
+    ('¿Qué pasa cuando alguien regala un lugar?', 'La otra persona lo acepta y recibe su propio comprobante. En tu lista de participantes aparece quien va a ir, y vos cobrás lo mismo.'),
     ('¿Cómo funcionan las valoraciones?', 'Quienes participan de una propuesta pueden valorarla después de vivirla. Las valoraciones se muestran en tu espacio y construyen tu reputación.'),
 ]
 MAS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg>'
@@ -54,11 +56,11 @@ PAGINAS = {
         titulo='Enosfera · La plataforma que te conecta con quienes hacen el vino',
         desc='Enosfera te conecta con quienes hacen y comparten el vino. Seguí a bodegas, vinotecas y sommeliers, aprendé en sus catas y cursos y apoyá sus proyectos en preventa.',
         faq=FAQ_PUBLICO, url='', cta=('#sumate', 'Sumate gratis'),
-        menu=[('#anfitriones', 'Anfitriones'), ('#aprender', 'Aprender'), ('#preventas', 'Preventas'), ('#preguntas', 'Preguntas'),
+        menu=[('#anfitriones', 'Seguir'), ('#aprender', 'Aprender'), ('#preventas', 'Apoyar'), ('#preguntas', 'Preguntas'),
               ('anfitriones.html', 'Ser anfitrión')]),
     'anfitriones': dict(
-        titulo='Enosfera para anfitriones · Vendé tus catas, cursos y vinos',
-        desc='Un espacio con tu nombre para publicar, llenar tus experiencias y cobrar con Mercado Pago. Para bodegas, vinotecas, sommeliers y creadores de contenido.',
+        titulo='Enosfera para anfitriones · Conectá con quienes disfrutan el vino',
+        desc='Tu espacio para que tu comunidad te siga, aprenda con vos y apoye tus proyectos. Para bodegas, vinotecas, sommeliers y creadores de contenido.',
         faq=FAQ_CREADORES, url='anfitriones.html', cta=('#postular', 'Postulate'),
         menu=[('#que-ofrecer', 'Qué podés ofrecer'), ('#negocio', 'Cuánto recibís'), ('#preventas', 'Preventas'),
               ('#preguntas', 'Preguntas'), ('index.html', 'Quiero disfrutar el vino')]),
@@ -94,7 +96,7 @@ def cabeza(nombre, p):
     c = ['<!doctype html>', '<html lang="es-AR">', '<head>', '<meta charset="utf-8">']
     if nombre == 'index':
         # Los links cortos ya difundidos (?perfil=productor, etc.) van a la página de anfitriones, con sus UTM.
-        c.append("<script>if(/^(productor|sommelier|creador)$/.test(new URLSearchParams(location.search).get('perfil')))"
+        c.append("<script>if(/^(productor|vinoteca|sommelier|creador)$/.test(new URLSearchParams(location.search).get('perfil')))"
                  "location.replace('anfitriones.html'+location.search+location.hash)</script>")
     if PRODUCCION:
         c += ['<!-- Etiqueta de Google (Analytics), cuenta hola.enosfera@gmail.com -->',
@@ -106,7 +108,7 @@ def cabeza(nombre, p):
     c += ['<meta name="viewport" content="width=device-width, initial-scale=1">',
           '<title>%s</title>' % p['titulo'],
           '<meta name="description" content="%s">' % p['desc'],
-          '<meta name="theme-color" content="#F5F1EA">']
+          '<meta name="theme-color" content="%s">' % ('#0B1E3B' if nombre == 'anfitriones' else '#F5F1EA')]
     if PRODUCCION:
         c += ['<link rel="canonical" href="%s%s">' % (SITIO, p['url']),
               '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Enosfera">',
@@ -126,20 +128,20 @@ def cabeza(nombre, p):
           '<link rel="stylesheet" href="estilos.css">',
           "<script>if('IntersectionObserver' in window)document.documentElement.classList.add('js-anim');"
           "window.ENOSFERA={propuesta:%s,endpoint:'%s'}</script>" % ('false' if PRODUCCION else 'true', ENDPOINT if PRODUCCION else ''),
-          '</head>', '<body>']
+          '</head>', '<body class="es-anf">' if nombre == 'anfitriones' else '<body>']
     if not PRODUCCION:
         c.append('<div class="vista">Propuesta en revisión. El formulario se puede probar, pero no envía datos.</div>')
     inicio = '#inicio' if nombre == 'index' else 'index.html'
     c.append('''<header class="nav" id="nav">
   <div class="nav__in">
-    <a class="logo" href="%s" aria-label="Enosfera, ir al inicio">{{LOGO}}<span>enosfera</span></a>
+    <a class="logo" href="%s" aria-label="Enosfera%s, ir al inicio">%s<span>enosfera%s</span></a>
     <nav class="nav__links" id="nav-links" aria-label="Secciones">%s<a class="solo-menu" href="%s">Ingresar</a></nav>
     <a class="nav__ing" href="%s">Ingresar</a>
     <a class="btn btn--p btn--sm" href="%s">%s</a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú"><span class="i-m">{{ICON:menu}}</span><span class="i-x">{{ICON:x}}</span></button>
   </div>
 </header>
-''' % (inicio, ''.join('<a href="%s">%s</a>' % x for x in p['menu']), INGRESAR, INGRESAR, *p['cta']))
+''' % (inicio, *((' para anfitriones', '{{LOGO_CLARO}}', '<small>anfitriones</small>') if nombre == 'anfitriones' else ('', '{{LOGO}}', '')), ''.join('<a href="%s">%s</a>' % x for x in p['menu']), INGRESAR, INGRESAR, *p['cta']))
     return '\n'.join(c)
 
 

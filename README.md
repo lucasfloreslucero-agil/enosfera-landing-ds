@@ -18,12 +18,13 @@ Propuesta en revisión. Se ve en https://lucasfloreslucero-agil.github.io/enosfe
 - **Se cuenta lo que se puede hacer, no lo que no es obligatorio.** Sin frases como "comprar es opcional".
 - **Preventas con precio diferencial**: siempre más bajo que el del día en que el producto sale a la venta. Se presenta como apoyo a un proyecto mediante una compra anticipada, nunca como financiación ni inversión.
 - **El título explica la plataforma**, no solo la idea de marca. "El mundo del vino en tus manos" queda arriba del título y en el pie.
+- **Anfitriones se ve distinto:** encabezado y portada en azul noche y "anfitriones" junto al logo. Mismo sistema de diseño.
 - **Una acción por página:** sumarse o postularse.
 - **Menos campos para miembros:** nombre y apellido, email, cómo prefiere conectar (aprender o apoyar) y casilla legal. La provincia es opcional. La postulación conserva los datos que el equipo necesita para evaluar.
 - **El negocio se explica con números:** una calculadora muestra el precio final, el cargo y las ventas.
 - **Video de 30 segundos** debajo de la portada (`video/enosfera.mp4`), con música y sin voz. "Mirá cómo funciona" lo reproduce; no se descarga hasta que alguien le da play.
 - **Sin cifras de comunidad ni testimonios** hasta tener reales. Los ejemplos no llevan aclaración: se sobreentiende.
-- **Los links ya difundidos siguen sirviendo:** `?perfil=productor`, `sommelier` y `creador` llevan a `anfitriones.html` con sus UTM.
+- **Los links ya difundidos siguen sirviendo:** `?perfil=productor`, `vinoteca`, `sommelier` y `creador` llevan a `anfitriones.html` con sus UTM.
 
 ## Cómo se arma
 

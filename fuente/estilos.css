@@ -506,3 +506,20 @@ svg.i.s{width:16px;height:16px}
 .rad input:focus-visible+.chip{outline:2px solid var(--tinta);outline-offset:2px}
 .f-anf{height:44px}
 @media (max-width:699px){.rad,.rad .chip{width:100%}.rad .chip{justify-content:center}}
+
+/* Página de anfitriones: encabezado y portada en tinta noche, para que se note que es otro apartado */
+.es-anf .nav{background:var(--tinta-noche);border-bottom-color:rgba(245,241,234,.16)}
+.es-anf .nav .logo,.es-anf .nav__ing,.es-anf .nav__menu{color:var(--on-noche)}
+.es-anf .nav .logo span{display:inline-flex;align-items:center}
+.es-anf .nav .logo small{margin-left:12px;padding-left:12px;border-left:1px solid rgba(245,241,234,.32);font:500 15px/1.5 var(--sans);letter-spacing:0;color:var(--arcilla-clara)}
+.es-anf .nav__links a{color:var(--on-noche-media)}
+.es-anf .nav__links a:hover{color:var(--on-noche)}
+.es-anf .nav :focus-visible{outline-color:var(--on-noche)}
+.noche .display em{color:var(--arcilla-clara)}
+.noche .garantias{color:var(--on-noche-media)}
+.noche .garantias svg{color:var(--arcilla-clara)}
+.noche .cap{color:var(--on-noche-media)}
+.hero.noche .tel{background:#000;box-shadow:0 0 0 1px rgba(245,241,234,.28)}
+@media (max-width:1180px) and (min-width:961px){.es-anf .nav__links{gap:10px}.es-anf .nav__links a{font-size:13px;white-space:nowrap}.es-anf .nav__in{gap:12px}}
+@media (max-width:960px){.es-anf .nav__links{background:var(--tinta-noche)}.es-anf .nav__links a,.es-anf .nav__links a.solo-menu{color:var(--on-noche);border-bottom-color:rgba(245,241,234,.16)}}
+@media (max-width:699px){.es-anf .nav .logo span{flex-direction:column;align-items:flex-start;gap:3px}.es-anf .nav .logo small{margin:0;padding:0;border:0;font-size:12px;line-height:1}}
