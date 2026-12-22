@@ -7,19 +7,30 @@
       <p class="lead">Seguí a nuestros anfitriones: bodegas, sommeliers y creadores de contenido. Reservá tu lugar en sus experiencias y comprá sus vinos antes que nadie.</p>
       <div class="hero__acts">
         <a class="btn btn--p" href="#sumate">Sumate gratis {{ICON:arrow-right:s}}</a>
-        <a class="btn btn--s" href="#como-funciona">Mirá cómo funciona</a>
+        <a class="btn btn--s" href="#video-enosfera" data-ver-video>{{ICON:play:s}} Mirá cómo funciona</a>
       </div>
       <ul class="garantias"><li>{{ICON:check:s}}Sumarte no tiene costo</li><li>{{ICON:check:s}}No hace falta saber de vino</li><li>{{ICON:check:s}}Pagás con Mercado Pago</li></ul>
       <div class="puerta"><span>¿Tenés una bodega, das catas o creás contenido?</span><a href="anfitriones.html">Conocé Enosfera para anfitriones {{ICON:arrow-right:s}}</a></div>
     </div>
     <div class="hero__photo">
       <div class="ph"><img src="img/hero-racimo.jpg" alt="Una mano sostiene un racimo de uvas en un viñedo" width="840" height="1280" fetchpriority="high"></div>
-      <div class="flota" role="img" aria-label="Ejemplo ilustrativo: cata de malbec de altura con Lucía Barrera, sábado 13 de marzo a las 19, precio final $ 38.000, quedan 4 de 12 lugares">
-        <span class="tag tag--ej">Ejemplo ilustrativo</span>
+      <div class="flota" role="img" aria-label="Cata de malbec de altura con Lucía Barrera, sábado 13 de marzo a las 19, precio final $ 38.000, quedan 4 de 12 lugares">
         <div class="ctitle">Cata de malbec de altura</div>
         <ul class="meta"><li>{{ICON:calendar-days:s}}Sáb 13/03 · 19:00</li><li>{{ICON:map-pin:s}}Chacras de Coria, Mendoza</li></ul>
         <div class="xc__pie"><span class="precio"><small>Precio final</small><b>$ 38.000</b></span><span class="cupo__t"><b>Quedan 4</b> lugares</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="video">
+  <div class="wrap">
+    <div class="sechead reveal"><div class="eyebrow">Enosfera en 30 segundos</div><h2 class="h2">Seguí, reservá y comprá desde un solo lugar.</h2></div>
+    <div class="vid reveal">
+      <video id="video-enosfera" controls playsinline preload="none" poster="img/video-portada.jpg" width="1920" height="1080" aria-label="Video de Enosfera, 30 segundos, con música y sin voz: seguir a anfitriones, aprender, reservar o regalar un lugar y comprar vinos en preventa">
+        <source src="video/enosfera.mp4" type="video/mp4">
+      </video>
+      <button class="vid__play" type="button" aria-label="Reproducir el video" hidden>{{ICON:play}}</button>
     </div>
   </div>
 </section>
@@ -32,7 +43,7 @@
       <div class="reveal">
         <div class="feat__h">{{ICON:wine}}<h3 class="ctitle">Viví una experiencia</h3></div>
         <p class="feat__p">Catas, visitas a bodegas y encuentros, presenciales u online. Elegís la fecha y reservás tu lugar.</p>
-        <article aria-label="Ejemplo ilustrativo: cata de malbec de altura">
+        <article aria-label="Cata de malbec de altura">
           <div class="xc__media"><img src="img/cata-mesa.jpg" alt="" loading="lazy"><div class="xc__date"><b>13</b><span>MAR</span></div><span class="xc__tag tag"><i class="dot"></i>Últimos lugares</span></div>
           <div class="xc__body">
             <h4 class="ctitle">Cata de malbec de altura</h4>
@@ -46,7 +57,7 @@
       <div class="reveal" style="--d:80ms">
         <div class="feat__h">{{ICON:play}}<h3 class="ctitle">Aprendé a tu ritmo</h3></div>
         <p class="feat__p">Publicaciones gratis y cursos de pago único, contados por gente que trabaja con el vino.</p>
-        <article aria-label="Ejemplo ilustrativo: iniciación a la cata, en cinco videos">
+        <article aria-label="Iniciación a la cata, en cinco videos">
           <div class="xc__media"><img src="img/copas-barricas.jpg" alt="" loading="lazy"><span class="xc__tag tag">{{ICON:play:s}}5 videos</span></div>
           <div class="xc__body">
             <h4 class="ctitle">Iniciación a la cata</h4>
@@ -60,7 +71,7 @@
       <div class="reveal" style="--d:160ms">
         <div class="feat__h">{{ICON:package}}<h3 class="ctitle">Comprá antes que nadie</h3></div>
         <p class="feat__p">Vinos en preventa: los pedís antes de que salgan y los retirás cuando están listos.</p>
-        <article aria-label="Ejemplo ilustrativo: preventa de Criolla, primera cosecha">
+        <article aria-label="Preventa de Criolla, primera cosecha">
           <div class="xc__media"><img src="img/cosecha-cajon.jpg" alt="" loading="lazy"><span class="xc__tag xc__tag--l tag tag--pre">{{ICON:package:s}}Preventa</span></div>
           <div class="xc__body">
             <h4 class="ctitle">Criolla, primera cosecha</h4>
@@ -72,7 +83,6 @@
       </div>
 
     </div>
-    <p class="nota">Los ejemplos son ilustrativos: las personas, los proyectos y los productos son ficticios.</p>
   </div>
 </section>
 
@@ -80,7 +90,7 @@
   <div class="wrap mb mb--tel">
     <div class="reveal">
       <div class="tel"><div><img src="img/app-espacio.jpg" alt="Pantalla de Enosfera en el celular: el espacio de una sommelier, con su presentación, sus valoraciones y el botón Seguir" loading="lazy" width="640" height="1296"></div></div>
-      <p class="cap">Así se ve un espacio en Enosfera. Datos de ejemplo.</p>
+      <p class="cap">Así se ve un espacio en Enosfera.</p>
     </div>
     <div class="reveal" style="--d:80ms">
       <div class="eyebrow">Cómo funciona</div>

@@ -84,3 +84,16 @@
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -6% 0px'});
   $$('.reveal').forEach(function(el){io.observe(el)});
 })();
+
+// Video: botón grande sobre la portada, y "Mirá cómo funciona" lo lleva a la vista y lo reproduce.
+(function () {
+  var v = document.getElementById('video-enosfera');
+  if (!v) return;
+  var b = v.parentNode.querySelector('.vid__play');
+  function ver() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  b.hidden = false; v.controls = false;
+  b.addEventListener('click', function () { ver(); v.focus(); });
+  v.addEventListener('play', function () { b.hidden = true; v.controls = true; });
+  v.addEventListener('ended', function () { b.hidden = false; v.controls = false; });
+  document.querySelectorAll('[data-ver-video]').forEach(function (a) { a.addEventListener('click', ver); });
+})();

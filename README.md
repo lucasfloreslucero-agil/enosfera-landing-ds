@@ -18,7 +18,8 @@ Propuesta en revisión. Se ve en https://lucasfloreslucero-agil.github.io/enosfe
 - **Una acción por página:** sumarse o postularse.
 - **Menos campos para miembros:** nombre, email y casilla legal. Intereses y provincia son opcionales. La postulación conserva los datos que el equipo necesita para evaluar.
 - **El negocio se explica con números:** una calculadora muestra el precio final, el cargo y las ventas.
-- **Sin cifras de comunidad ni testimonios** hasta tener reales. Los ejemplos están marcados como ilustrativos.
+- **Video de 30 segundos** debajo de la portada (`video/enosfera.mp4`), con música y sin voz. "Mirá cómo funciona" lo reproduce; no se descarga hasta que alguien le da play.
+- **Sin cifras de comunidad ni testimonios** hasta tener reales. Los ejemplos no llevan aclaración: se sobreentiende.
 - **Los links ya difundidos siguen sirviendo:** `?perfil=productor`, `sommelier` y `creador` llevan a `anfitriones.html` con sus UTM.
 
 ## Cómo se arma
