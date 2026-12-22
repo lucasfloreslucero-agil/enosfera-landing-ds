@@ -447,7 +447,7 @@ svg.i.s{width:16px;height:16px}
 /* Video */
 .vid{position:relative;border-radius:16px;overflow:hidden;background:#F5F1EA;border:1px solid var(--hilo)}
 .vid video{scroll-margin-top:24px;display:block;width:100%;height:auto;aspect-ratio:16/9}
-.vid__play{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;padding:0;border:0;border-radius:50%;background:#143568;color:#F5F1EA;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s ease}
+.vid__play{position:absolute;left:72%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;padding:0;border:0;border-radius:50%;background:#143568;color:#F5F1EA;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s ease}
 .vid__play[hidden]{display:none}
 .vid__play .i{width:36px;height:36px;margin-left:4px}
 .vid__play:hover{transform:scale(1.05)}
